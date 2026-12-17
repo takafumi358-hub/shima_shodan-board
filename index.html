@@ -284,6 +284,13 @@
   .small-list-item > span{min-width:0;}
   .small-list-item:last-child{border-bottom:none;}
   .week-tag{font-family:var(--mono);font-size:13px;color:var(--navy);background:var(--navy-soft);padding:2px 9px;border-radius:10px;white-space:nowrap;vertical-align:middle;}
+  /* 検索で成約済みの在庫番号にヒットしたときの帯 */
+  .contract-hit{display:none;margin:8px 0 10px;padding:10px 14px;border:1px solid #9fd8b8;border-left:6px solid var(--green);border-radius:8px;background:#eaf7f0;font-size:15px;color:var(--ink);}
+  .contract-hit.show{display:block;}
+  .contract-hit .ch-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:3px 0;}
+  .contract-hit .ch-badge{background:var(--green);color:#fff;font-size:13px;padding:2px 10px;border-radius:10px;white-space:nowrap;}
+  .contract-hit .ch-note{color:var(--ink-dim);font-size:14px;word-break:break-all;}
+  .contract-hit .ch-more{color:var(--ink-dim);font-size:13px;}
   .link-del{background:none;border:none;color:var(--ink-dim);cursor:pointer;font-size:13px;text-decoration:underline;font-family:var(--sans);}
   .link-del:hover{color:var(--red);}
 
@@ -672,6 +679,7 @@
         <div class="card">
           <h2>既存の商談を編集 <span>クリックで呼び出し</span></h2>
           <div class="field"><input type="text" id="quickSearch" placeholder="在庫番号・車輌・お客様名で検索"></div>
+          <div class="contract-hit" id="contractHitQuick"></div>
           <div id="quickList" style="max-height:340px;overflow:auto;"></div>
         </div>
 
@@ -716,6 +724,7 @@
             <select id="filterStoreSel" class="mobile-only-sel"></select>
             <select id="filterCatSel" class="mobile-only-sel"></select>
           </div>
+          <div class="contract-hit" id="contractHit"></div>
           <div class="table-scroll deals-scroll">
           <table class="deal-table">
             <colgroup>
@@ -804,6 +813,7 @@
         </select>
         <button type="button" class="btn-reset" id="resetAll">絞り込みを解除</button>
       </div>
+      <div class="contract-hit" id="contractHitAll"></div>
       <div class="table-scroll all-scroll">
         <table class="deal-table">
           <colgroup>
@@ -1575,17 +1585,49 @@
     }catch(err){ console.error(err); alert('削除に失敗しました: ' + err.message); }
   }
 
+  // ---------- 成約済みのヒット表示 ----------
+  // 成約車両を登録すると同じ在庫番号の商談は削除されるため、
+  // 検索語が成約車両の在庫番号に当たるときは「成約済み」の帯で知らせる。
+  function contractSearchKey(v){ return stockKey(v).replace(/[\s\-ー－_]/g,''); }
+  function findContractHits(q){
+    const key = contractSearchKey(q);
+    if(!key) return [];
+    const exact = contracted.filter(c => contractSearchKey(c.stock_no) === key);
+    if(exact.length) return exact;
+    if(key.length < 3) return [];          // 1〜2文字では部分一致させない（ヒットしすぎるため）
+    return contracted.filter(c => contractSearchKey(c.stock_no).indexOf(key) >= 0);
+  }
+  /** 帯を描画し、ヒットがあれば true を返す */
+  function renderContractHit(elId, q){
+    const el = document.getElementById(elId);
+    if(!el) return false;
+    const hits = findContractHits(q);
+    if(!hits.length){ el.classList.remove('show'); el.innerHTML = ''; return false; }
+    const MAX = 5;
+    el.innerHTML = hits.slice(0, MAX).map(c => `
+      <div class="ch-row">
+        <span class="ch-badge">成約済み</span>
+        <span class="stockno">${escapeHtml(c.stock_no)}</span>
+        ${c.week ? '<span class="week-tag">'+escapeHtml(c.week)+'</span>' : ''}
+        ${c.note ? '<span class="ch-note">'+escapeHtml(c.note)+'</span>' : ''}
+      </div>`).join('')
+      + (hits.length > MAX ? '<div class="ch-more">ほか成約済み ' + (hits.length-MAX) + ' 件</div>' : '');
+    el.classList.add('show');
+    return true;
+  }
+
   // ---------- quick list ----------
   function renderQuickList(){
     const q = document.getElementById('quickSearch').value.trim().toLowerCase();
     const el = document.getElementById('quickList');
+    const hitC = renderContractHit('contractHitQuick', q);
     let list = deals.slice(0, 400);
     if(q){
       list = list.filter(d => [d.stock_no,d.vehicle,d.store,d.rep,d.customer1,d.customer2,d.customer3].join(' ').toLowerCase().includes(q));
     }
     list = list.slice(0, 60);
     if(list.length===0){
-      el.innerHTML = '<div class="empty">見つかりませんでした</div>';
+      el.innerHTML = hitC ? '' : '<div class="empty">見つかりませんでした</div>';
       return;
     }
     el.innerHTML = list.map(d => `
@@ -2092,7 +2134,8 @@
     saveAllView();
 
     document.getElementById('allCount').textContent = `全 ${list.length} 件 / 総 ${deals.length} 件`;
-    document.getElementById('tableEmptyAll').style.display = list.length? 'none':'block';
+    const hitAll = renderContractHit('contractHitAll', q);
+    document.getElementById('tableEmptyAll').style.display = (list.length || hitAll)? 'none':'block';
 
     const body = document.getElementById('tableBodyAll');
     body.innerHTML = list.map(dealRowHtml).join('');
@@ -2118,7 +2161,8 @@
 
     document.getElementById('tableCount').textContent = `全 ${list.length} 件 / 総 ${deals.length} 件`;
     const body = document.getElementById('tableBody');
-    document.getElementById('tableEmpty').style.display = list.length? 'none':'block';
+    const hitDash = renderContractHit('contractHit', q);
+    document.getElementById('tableEmpty').style.display = (list.length || hitDash)? 'none':'block';
 
     // 初期は5件だけ。残りは「もっと見る」で追加表示する
     if(visibleCount > list.length) visibleCount = Math.max(PAGE_SIZE, list.length);
