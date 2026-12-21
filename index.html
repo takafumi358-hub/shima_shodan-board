@@ -2,2354 +2,945 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>商談ボード</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>バリューチェーン実績｜グットラックshima</title>
 <style>
-  :root{
-    --bg:#eef2f7;
-    --bg-alt:#e4eaf2;
-    --panel:#ffffff;
-    --panel-alt:#f7f9fc;
-    --line:#d9e1ea;
-    --line-soft:#eaeff5;
-    --ink:#1f2d3d;
-    --ink-dim:#64748b;
-    --navy:#1e3a5f;
-    --navy-deep:#16293f;
-    --navy-soft:#e8eef6;
-    --accent:#2563eb;
-    --red:#d64550;
-    --green:#2f9e63;
-    --blue:#2f6fe0;
-    --purple:#7c5cd6;
-    --amber:#d98324;
-    --orange:#e8720c;
-    --orange-deep:#c25c05;
-    --gray:#78889b;
-    --mono: 'SFMono-Regular', Consolas, 'Courier New', monospace;
-    --sans: -apple-system, 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', 'Segoe UI', sans-serif;
-  }
-  *{box-sizing:border-box;}
-  *{font-weight:700 !important;}
-  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
-    overflow-x:hidden;max-width:100%;}
-  body{padding:0 0 60px;}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 20px;}
+:root{
+  --navy:#1e3a5f;--navy2:#2d5b8c;--bar:#b9c9dc;--bg:#edf1f6;--card:#fff;--line:#d8e0ea;
+  --soft:#f4f7fa;--prev:#5f86b3;--text:#1f2933;--muted:#5f6f82;--ok:#16834f;--ng:#cf3a3a;--accent:#e8720c;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;font-weight:700;font-size:16px;line-height:1.6}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
-  /* header */
-  .rail{
-    background:
-      repeating-linear-gradient(115deg, rgba(255,255,255,0.05) 0 6px, transparent 6px 30px),
-      linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 55%, #2b5280 100%);
-    border-bottom:none;
-    box-shadow:0 2px 10px rgba(30,58,95,.18);
-  }
-  .rail-inner{max-width:1180px;margin:0 auto;padding:20px 20px 16px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;}
-  .brand-eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.18em;color:rgba(255,255,255,.72);text-transform:uppercase;margin:0 0 6px;}
-  .brand-title{font-size:30px;font-weight:800;margin:0;letter-spacing:.02em;color:#fff;display:flex;align-items:center;gap:10px;}
-  .brand-title .ver{font-size:12px;font-family:var(--mono);color:#fff;background:rgba(255,255,255,.18);padding:3px 9px;border-radius:10px;}
-  .brand-sub{color:rgba(255,255,255,.80);font-size:14px;margin-top:5px;}
-  .clock{font-family:var(--mono);font-size:15px;color:rgba(255,255,255,.80);text-align:right;}
-  .clock b{color:#fff;font-size:19px;display:block;}
+header{background:var(--navy);color:#fff}
+.head-in{max-width:1100px;margin:0 auto;padding:14px 16px}
+header h1{margin:0;font-size:21px;letter-spacing:.02em}
+header p{margin:2px 0 0;font-size:13px;opacity:.75}
 
-  /* tabs */
-  .tabs{display:flex;gap:6px;margin-top:16px;flex-wrap:wrap;}
-  .tab-btn{
-    font-family:var(--sans);font-size:15px;letter-spacing:.04em;
-    background:rgba(255,255,255,.14);color:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.22);border-bottom:none;
-    padding:10px 20px;cursor:pointer;border-radius:8px 8px 0 0;
-  }
-  .tab-btn.active{background:var(--bg);color:var(--navy);border-color:transparent;}
+.bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.bar-in{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.month{display:flex;align-items:center;gap:6px}
+.month button{width:38px;height:38px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;font-size:18px}
+.month button:disabled{opacity:.35;cursor:default}
+.month select{height:38px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:0 10px;font-size:17px}
+.tabs{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:10px}
+.tabs button{border:0;background:transparent;padding:7px 16px;border-radius:7px;color:var(--muted);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--navy);color:#fff}
 
-  .panel{display:none;padding:24px 0 0;}
-  .panel.active{display:block;}
+main{max-width:1100px;margin:0 auto;padding:16px 16px 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.card h2{margin:0 0 12px;font-size:17px}
+.note{color:var(--muted);font-size:13px}
+.msg{padding:40px 16px;text-align:center;color:var(--muted)}
+.msg b{display:block;color:var(--text);font-size:18px;margin-bottom:6px}
 
-  /* stat cards */
-  .stat-row{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-bottom:22px;}
-  .stat-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:0 1px 2px rgba(30,58,95,.05);}
-  .stat-card .n{font-family:var(--mono);font-size:28px;color:var(--navy);}
-  .stat-card .l{font-size:13px;color:var(--ink-dim);margin-top:2px;letter-spacing:.04em;}
-  .stat-card.warn .n{color:var(--red);}
-  .stat-card.ok .n{color:var(--green);}
+/* 粗利の進捗 */
+.hero{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;align-items:end}
+.lbl{color:var(--muted);font-size:14px}
+.big{font-size:44px;line-height:1.15;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.big small{font-size:18px;margin-left:4px}
+.prog{position:relative;height:14px;background:var(--soft);border-radius:7px;margin:12px 0 6px;overflow:visible}
+.prog i{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:var(--navy2)}
+.prog i.ok{background:var(--ok)}
+.prog b{position:absolute;top:-5px;bottom:-5px;width:3px;background:var(--accent);border-radius:2px}
+.prog-txt{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--muted);flex-wrap:wrap}
+.compare{display:grid;gap:10px}
+.compare div{background:var(--soft);border-radius:10px;padding:10px 12px}
+.compare strong{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.up{color:var(--ok)}.down{color:var(--ng)}
 
-  .grid2{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;align-items:start;}
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;border-top:4px solid var(--line)}
+.kpi.ok{border-top-color:var(--ok)}.kpi.ng{border-top-color:var(--ng)}
+.kpi .v{font-size:26px;font-variant-numeric:tabular-nums;line-height:1.3}
+.kpi .g{font-size:13px;color:var(--muted)}
+.kpi.ok .g em{color:var(--ok);font-style:normal}.kpi.ng .g em{color:var(--ng);font-style:normal}
 
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:18px;box-shadow:0 1px 3px rgba(30,58,95,.06);}
-  .card h2{font-size:17px;margin:0 0 14px;color:var(--navy);letter-spacing:.02em;}
-  .card h2 span{color:var(--ink-dim);font-weight:400 !important;margin-left:8px;font-size:14px;}
+/* 推移グラフ */
+.chart svg{width:100%;height:auto;display:block}
+.chart .b{cursor:pointer}
+.chart text{font-family:inherit;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
 
-  /* form */
-  .field{margin-bottom:12px;}
-  .field label{display:block;font-size:14px;color:var(--ink);margin-bottom:5px;}
-  .field input,.field select,.field textarea{
-    width:100%;background:#fff;border:1px solid var(--line);color:var(--ink);
-    padding:10px 12px;border-radius:8px;font-family:var(--sans);font-size:16px;
-  }
-  .field input::placeholder,.field textarea::placeholder{color:#9aa7b6;font-weight:400 !important;}
-  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px var(--navy-soft);}
-  .field input[type=date]{color-scheme:light;}
-  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
-  textarea{resize:vertical;min-height:44px;}
-  .customer-block{border-left:3px solid var(--navy-soft);padding-left:12px;margin-top:10px;}
-  .bulk-opt{background:var(--panel-alt);border:1px solid var(--line);border-radius:8px;padding:12px 14px;}
-  .bulk-hint{font-size:13px;color:var(--ink-dim);font-weight:400 !important;margin:8px 0 0;line-height:1.6;}
-  .bulk-hint b{color:var(--navy);}
+/* 前年比較 */
+.yoy{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.yoy th,.yoy td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.yoy th:first-child,.yoy td:first-child{text-align:left;white-space:normal}
+.yoy thead th{font-size:13px;color:var(--muted)}
+.yoy tbody tr:first-child td{font-size:18px}
+/* 推移（スマホ用の横棒） */
+.trend-list{display:none}
+.tl-row{display:grid;grid-template-columns:5.6em 1fr 4.6em;gap:8px;align-items:center;width:100%;border:0;background:none;padding:4px 0;text-align:left;cursor:pointer;font-size:14px}
+.tl-row .track{position:relative;height:14px;background:var(--soft);border-radius:4px}
+.tl-row .track i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--bar)}
+.tl-row .track b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--accent)}
+.tl-row .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.tl-row.sel .track i{background:var(--navy2)}.tl-row.sel .n{color:var(--text)}
+.tl-row.py .track i{background:var(--prev)}.tl-row.py .n{color:var(--text)}
 
-  .btn{
-    font-family:var(--sans);font-size:16px;border:none;border-radius:8px;
-    padding:12px 20px;cursor:pointer;
-  }
-  .btn-primary{background:var(--navy);color:#fff;}
-  .btn-primary:hover{background:var(--navy-deep);}
-  .btn-ghost{background:#fff;color:var(--ink-dim);border:1px solid var(--line);}
-  .btn-ghost:hover{color:var(--navy);border-color:var(--navy);}
-  .form-actions{display:flex;gap:10px;margin-top:16px;align-items:center;}
-  .form-msg{font-size:14px;color:var(--green);margin-left:auto;}
+/* メニュー */
+.menu-row{display:grid;grid-template-columns:8.5em 1fr 5.5em 4em;gap:10px;align-items:center;padding:5px 0;font-size:15px}
+.menu-row .track{height:12px;background:var(--soft);border-radius:6px;overflow:hidden}
+.menu-row .track i{display:block;height:100%;background:var(--navy2);border-radius:6px}
+.menu-row .n{text-align:right;font-variant-numeric:tabular-nums}
+.menu-row .d{text-align:right;font-size:13px;font-variant-numeric:tabular-nums}
 
-  /* 自動同期の表示 */
-  .sync-info{
-    font-size:12px;color:var(--ink-dim);font-weight:400 !important;
-    margin-left:10px;white-space:nowrap;
-  }
-  .sync-info .dot{
-    display:inline-block;width:7px;height:7px;border-radius:50%;
-    background:var(--green);margin-right:5px;vertical-align:middle;
-  }
-  .sync-info.stale .dot{background:var(--red);}
-  .sync-info button{
-    background:none;border:none;color:var(--navy);cursor:pointer;
-    font-size:12px;text-decoration:underline;font-family:var(--sans);padding:0;margin-left:8px;
-  }
-  .sync-toast{
-    position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:200;
-    background:var(--navy);color:#fff;padding:10px 18px;border-radius:20px;
-    font-size:14px;box-shadow:0 4px 14px rgba(30,58,95,.3);
-    opacity:0;transition:opacity .25s;pointer-events:none;
-  }
-  .sync-toast.show{opacity:1;}
-  @media (max-width:640px){
-    .sync-toast{bottom:130px;}
-    .sync-info{display:block;margin:6px 0 0;white-space:normal;font-size:12px;}
-    .card h2{display:block;}
-  }
+/* 店舗・個人カード */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.unit{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.unit-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.unit-head h3{margin:0;font-size:18px}
+.chip{display:inline-block;font-size:12px;background:var(--soft);color:var(--muted);border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:2px}
+.score{font-size:13px;color:var(--muted)}
+.score b{font-size:18px;color:var(--text)}
+.money{display:flex;align-items:baseline;gap:8px;margin-top:6px;flex-wrap:wrap}
+.money .v{font-size:26px;font-variant-numeric:tabular-nums}
+.money .t{font-size:13px;color:var(--muted)}
+.unit .prog{height:10px;margin:8px 0 12px}
+.cells{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cell{background:var(--soft);border-radius:8px;padding:6px 9px}
+.cell .k{font-size:12px;color:var(--muted)}
+.cell .v{font-size:18px;font-variant-numeric:tabular-nums}
+.cell .t{font-size:12px;color:var(--muted)}
+.cell.ng .v{color:var(--ng)}.cell.ok .v{color:var(--ok)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 9px}
+.link{margin-top:10px;border:0;background:none;color:var(--navy2);cursor:pointer;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+.hist{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px;font-variant-numeric:tabular-nums}
+.hist th,.hist td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:right}
+.hist th:first-child,.hist td:first-child{text-align:left}
+.hist th{color:var(--muted);font-size:12px}
 
-  /* HOT badges */
-  .hot{
-    font-family:var(--mono);font-size:14px;padding:2px 9px;border-radius:20px;
-    display:inline-block;text-align:center;min-width:34px;
-  }
-  .hot-AA{background:#e8f0fd;color:var(--blue);border:1px solid #b9d0f6;}
-  .hot-5{background:#fdeaec;color:var(--red);border:1px solid #f4c2c7;}
-  .hot-3{background:#fdf0e0;color:var(--amber);border:1px solid #f3d6ae;}
-  .hot-1{background:#e8f6ee;color:var(--green);border:1px solid #bde3cd;}
-  .hot-移動{background:#eef1f5;color:var(--gray);border:1px solid #d7dee7;}
-  .hot-ラジコン{background:#f1ecfb;color:var(--purple);border:1px solid #d7cbf3;}
-  .hot-other{background:#eef1f5;color:var(--ink-dim);border:1px solid var(--line);}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.filters label{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted)}
+.filters select{height:36px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:0 8px;color:var(--text)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:12px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:0}
 
-  .legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--ink-dim);}
-  .legend .item{display:flex;align-items:center;gap:6px;}
+/* 成績表 */
+.rp{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:16px}
+.rk-intro{margin:0 0 10px}
+.rk-main{margin-bottom:12px}
+.rk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.rk-box{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.rk-box h3{margin:0;padding:9px 14px;font-size:15px;background:var(--soft);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}
+.rk-box h3 small{font-size:12px;color:var(--muted)}
+.rk-main.rk-box h3{background:var(--navy);color:#fff;font-size:16px}
+.rk-main.rk-box h3 small{color:#dbe4ee}
+.rk-row{display:grid;grid-template-columns:2.4em 1fr auto;gap:8px;align-items:center;padding:7px 14px;border-bottom:1px solid var(--line);font-size:15px}
+.rk-row:last-child{border-bottom:0}
+.rk-main .rk-row{grid-template-columns:2.6em minmax(7em,1.2fr) 2fr 6.5em;}
+.rk-no{font-variant-numeric:tabular-nums;color:var(--muted);text-align:center}
+.rk-row.top1 .rk-no,.rk-row.top2 .rk-no,.rk-row.top3 .rk-no{color:#fff;border-radius:50%;width:1.9em;height:1.9em;line-height:1.9em;margin:0 auto;font-size:14px}
+.rk-row.top1 .rk-no{background:#d4a017}.rk-row.top2 .rk-no{background:#9aa5b1}.rk-row.top3 .rk-no{background:#b8743a}
+.rk-nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk-nm .chip{margin-left:6px}
+.rk-val{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.rk-rate{text-align:right;font-variant-numeric:tabular-nums}
+.rk-rate.ok{color:var(--ok)}.rk-rate.ng{color:var(--ng)}
+.rk-none{padding:7px 14px;font-size:13px;color:var(--muted)}
+.rk-main .rk-bar{display:flex;align-items:center;gap:8px}
+.rk-main .rk-bar .prog{flex:1;margin:0}
+.unit .chips.st-menu{margin-top:10px}
+.rp-title{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line)}
+.rp-title h2{margin:0;font-size:17px}
+.rp-title select{height:34px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:0 8px}
+.rp-head,.rp-row{display:grid;grid-template-columns:10em 1.5fr repeat(5,1fr);gap:6px 10px;padding:10px 16px;align-items:center}
+.rp-head{background:var(--soft);font-size:12px;color:var(--muted);border-bottom:1px solid var(--line)}
+.rp-head span:not(:first-child){text-align:right}
+.rp-row{border-bottom:1px solid var(--line)}
+.rp-row:last-child{border-bottom:0}
+.rp-row.total{background:#f6f8fb}
+.rp-name b{font-size:16px}
+.rp-name .chip{margin-left:6px}
+.rp-cell{text-align:right;font-variant-numeric:tabular-nums}
+.rp-cell .k{display:none}
+.rp-cell .v{font-size:17px}
+.rp-cell small{font-size:12px;color:var(--muted);margin-left:2px}
+.rp-cell .r{display:block;font-size:12px;color:var(--muted)}
+.rp-cell.ng .v{color:var(--ng)}.rp-cell.ok .v{color:var(--ok)}
+.rp-fb{grid-column:1/-1;background:var(--soft);border-left:4px solid var(--navy2);border-radius:6px;padding:9px 12px;font-size:14px;line-height:1.85;font-weight:500;margin-top:2px}
+.rp-fb .note{font-weight:700}
 
-  /* store badge */
-  .store-badge{
-    display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
-    font-size:14px;padding:2px 9px 2px 7px;border-radius:20px;
-    background:var(--panel-alt);border:1px solid var(--line);color:var(--ink-dim);
-  }
-  .store-badge{max-width:100%;overflow:hidden;vertical-align:middle;}
-  .store-badge .dot{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.18) inset;}
-  .store-badge.none{opacity:.55;}
-  .store-badge.none .dot{background:transparent;border:1px dashed var(--ink-dim);box-shadow:none;}
-  .store-dot{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:middle;margin-right:5px;box-shadow:0 0 0 1px rgba(0,0,0,.18) inset;}
-  .store-dot.none{background:transparent;border:1px dashed var(--ink-dim);box-shadow:none;}
-  .store-legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px;color:var(--ink-dim);}
-  .store-legend .item{display:flex;align-items:center;gap:6px;}
+/* 名前リンク */
+.nm{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left;text-decoration:underline;text-decoration-color:var(--bar);text-decoration-thickness:2px;text-underline-offset:4px}
+.nm:hover{color:var(--navy2);text-decoration-color:var(--navy2)}
+.nm::after{content:"›";margin-left:5px;color:var(--navy2)}
 
-  /* rep badge */
-  .rep-tag{
-    display:inline-block;font-size:13px;white-space:nowrap;
-    padding:2px 9px;border-radius:20px;
-    background:var(--navy-soft);color:var(--navy);border:1px solid #cbdaeb;
-  }
-  .rep-tag.none{background:#eef1f5;color:var(--ink-dim);border-color:var(--line);opacity:.7;}
+/* 押せるタイル */
+.tap{cursor:pointer;transition:background-color .15s,border-color .15s,box-shadow .15s}
+.tap:hover{background:#dde8f5;border-color:var(--navy2);box-shadow:0 0 0 1px var(--navy2)}
+.tap:active{background:#cddcef}
+.tap:hover .cell,.tap:hover .rp-cell{background:#fff}
+.tap:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.rp-row.tap:hover{box-shadow:inset 4px 0 0 var(--navy2);border-color:var(--line)}
+.rp-row.tap:hover .rp-fb{background:#fff}
+.tap .unit-head h3::after,.tap .rp-name b::after{content:"›";margin-left:6px;color:var(--navy2);font-size:1.1em}
+.tap-hint{margin:0 0 12px}
 
-  /* tabs (category / week / store) */
-  .cat-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;}
-  .cat-tab-btn{
-    font-family:var(--sans);font-size:14px;color:var(--ink-dim);background:var(--panel-alt);
-    border:1px solid var(--line);border-radius:20px;padding:6px 14px;cursor:pointer;white-space:nowrap;
-  }
-  .cat-tab-btn .cnt{font-family:var(--mono);color:var(--ink-dim);margin-left:5px;}
-  .cat-tab-btn:hover{border-color:var(--navy);color:var(--navy);}
-  .cat-tab-btn.active{background:var(--navy);color:#fff;border-color:var(--navy);}
-  .cat-tab-btn.active .cnt{color:rgba(255,255,255,.85);}
+/* 個別ページ */
+.dt-back{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 14px;cursor:pointer;margin-bottom:12px}
+.dt-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.dt-head h2{margin:0;font-size:24px}
+.dt-head .lbl{margin-bottom:2px}
+.dt-money{text-align:right}
+.dt-money .v{font-size:30px;font-variant-numeric:tabular-nums;line-height:1.2}
+.dt-money .v small{font-size:15px;color:var(--muted);margin-left:4px}
+.dt-money .r{font-size:14px}
+.dt-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:start}
+.dt-grid .card{margin-bottom:0}
+.radar svg{width:100%;height:auto;display:block;max-width:560px;margin:0 auto}
+.radar text{font-family:inherit;font-weight:700}
+.gap-sum{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.gap-sum div{flex:1;min-width:9em;background:var(--soft);border-radius:8px;padding:8px 10px}
+.gap-sum strong{display:block;font-size:18px}
+.gap-row{display:grid;grid-template-columns:6.2em 1fr 6.6em 3.6em;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.gap-row:last-child{border-bottom:0}
+.gap-track{position:relative;height:16px;background:var(--soft);border-radius:4px}
+.gap-track::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--accent)}
+.gap-track i{position:absolute;top:2px;bottom:2px;border-radius:3px}
+.gap-track i.ok{background:var(--ok)}.gap-track i.ng{background:var(--ng)}
+.gap-row .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px}
+.gap-row .pc{text-align:right;font-variant-numeric:tabular-nums}
+.gap-scale{display:grid;grid-template-columns:6.2em 1fr 6.6em 3.6em;gap:8px;font-size:11px;color:var(--muted)}
+.gap-scale span:nth-child(2){display:flex;justify-content:space-between}
+.fb-card p{margin:0;font-weight:500;line-height:1.9;font-size:15px}
+.mem{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 2px;cursor:pointer;text-align:left}
+.mem:last-child{border-bottom:0}
+.mem:hover{background:var(--soft)}
+.mem .n{font-variant-numeric:tabular-nums;text-align:right}
 
-  /* filters */
-  .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
-  .filters select,.filters input{
-    background:#fff;border:1px solid var(--line);color:var(--ink);
-    padding:9px 11px;border-radius:8px;font-size:15px;
-  }
-  .filters input[type=text]{flex:1;min-width:180px;}
+footer{max-width:1100px;margin:0 auto;padding:8px 16px 28px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
 
-  /* table */
-  .table-scroll{max-height:460px;overflow-y:auto;overflow-x:hidden;border:1px solid var(--line);border-radius:8px;}
-  table{width:100%;border-collapse:collapse;font-size:15px;table-layout:fixed;}
-  thead th{
-    text-align:left;font-size:13px;letter-spacing:.03em;color:var(--ink-dim);
-    border-bottom:1px solid var(--line);padding:9px 8px;white-space:nowrap;
-    position:sticky;top:0;background:var(--panel-alt);z-index:1;
-  }
-  tbody td{padding:10px 8px;border-bottom:1px solid var(--line-soft);vertical-align:top;word-break:break-word;line-height:1.5;}
-  tbody td.cust{vertical-align:top;}
-  tbody tr:hover{background:var(--panel-alt);}
-  /* 在庫番号は基準サイズ・オレンジ */
-  .stockno{
-    font-family:var(--mono);color:var(--orange);font-size:15px;
-    white-space:nowrap;          /* 途中で折り返して段が崩れるのを防ぐ */
-    display:inline-block;vertical-align:middle;line-height:1.25;
-  }
-  .hot{vertical-align:middle;}
-  .cust{font-size:14px;color:var(--ink-dim);}
-  .cust b{color:var(--ink);}
-  .cat-tag{
-    display:inline-block;
-    font-size:13px;color:var(--ink-dim);border:1px solid var(--line);
-    padding:1px 8px;border-radius:10px;white-space:nowrap;background:var(--panel-alt);
-    vertical-align:middle;
-  }
-  /* カテゴリ列は省略せず全文を出すため、セル側でも折り返さない */
-  td.cat-cell{white-space:nowrap;overflow:visible;}
-  .deadline-soon{color:var(--red);}
-  .row-actions{white-space:nowrap;text-align:right;}
-  .row-actions button{
-    background:none;border:none;color:var(--ink-dim);cursor:pointer;font-size:14px;text-decoration:underline;
-    font-family:var(--sans);padding:0;
-  }
-  /* 商談一覧は列が狭いので、編集と削除を縦に並べて見切れを防ぐ */
-  .deal-table .row-actions button{display:block;margin:0 0 6px auto;}
-  .deal-table .row-actions button:last-child{margin-bottom:0;}
-  .row-actions button:hover{color:var(--navy);}
-  .deal-table .row-actions button[data-del]{color:var(--red);}
-
-  /* 横スクロールを出さないため、2段組みのセルで列数を減らしている */
-  table.deal-table{min-width:0;}
-  col.c-stock{width:14%;} col.c-cat{width:15%;} col.c-hot{width:7%;}
-  col.c-rep{width:13%;} col.c-cust{width:24%;} col.c-note{width:16%;} col.c-act{width:11%;}
-  .table-scroll{overflow-x:hidden;}
-  .cell-main{display:block;}
-  .cell-sub{display:block;font-size:13px;color:var(--ink-dim);margin-top:2px;word-break:break-word;}
-
-  .dl-item{display:flex;justify-content:space-between;align-items:center;gap:8px;row-gap:4px;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid var(--line-soft);font-size:15px;}
-  .dl-item > span{min-width:0;}
-  .dl-item:last-child{border-bottom:none;}
-  .dl-item .dv{font-family:var(--mono);color:var(--ink-dim);font-size:14px;white-space:nowrap;text-align:right;}
-  .dl-item .dv.elapsed-mid{color:var(--amber);}
-  .dl-item .dv.elapsed-long{color:var(--red);}
-  .dl-item .dv-date{display:block;font-size:11px;color:var(--ink-dim);font-weight:400 !important;}
-  .dl-item:hover{background:var(--panel-alt);}
-
-  .bar-row{display:flex;align-items:center;gap:10px;margin-bottom:9px;font-size:14px;}
-  .bar-label{width:84px;color:var(--ink-dim);flex-shrink:0;}
-  .bar-track{flex:1;background:var(--panel-alt);border-radius:4px;height:16px;overflow:hidden;border:1px solid var(--line);}
-  .bar-fill{height:100%;background:linear-gradient(90deg,#4f7cb0,var(--navy));}
-  .bar-count{width:26px;text-align:right;font-family:var(--mono);color:var(--ink-dim);}
-
-  /* もっと見る */
-  .more-wrap{text-align:center;margin-top:12px;}
-  .btn-more{
-    width:100%;background:var(--panel-alt);border:1px solid var(--line);
-    color:var(--navy);border-radius:10px;padding:12px;font-size:15px;
-    font-family:var(--sans);cursor:pointer;
-  }
-  .btn-more:hover{border-color:var(--navy);background:var(--navy-soft);}
-
-  /* 商談全件タブ：画面の高さいっぱいに一覧を出す */
-  #panel-all .wrap{max-width:none;}
-  .all-scroll{max-height:calc(100vh - 260px);}
-  .filters-all select{min-width:140px;}
-  .btn-reset{
-    background:#fff;border:1px solid var(--line);color:var(--ink-dim);
-    border-radius:8px;padding:9px 14px;font-size:14px;font-family:var(--sans);cursor:pointer;
-  }
-  .btn-reset:hover{border-color:var(--navy);color:var(--navy);}
-  @media (max-width:640px){
-    .all-scroll{max-height:none;}
-  }
-
-  .empty{color:var(--ink-dim);font-size:15px;padding:20px 0;text-align:center;}
-  .footnote{color:var(--ink-dim);font-size:13px;margin-top:24px;text-align:center;}
-
-  .small-list-item{display:flex;justify-content:space-between;gap:8px;row-gap:4px;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid var(--line-soft);font-size:15px;align-items:center;}
-  .small-list-item > span{min-width:0;}
-  .small-list-item:last-child{border-bottom:none;}
-  .week-tag{font-family:var(--mono);font-size:13px;color:var(--navy);background:var(--navy-soft);padding:2px 9px;border-radius:10px;white-space:nowrap;vertical-align:middle;}
-  /* 検索で成約済みの在庫番号にヒットしたときの帯 */
-  .contract-hit{display:none;margin:8px 0 10px;padding:10px 14px;border:1px solid #9fd8b8;border-left:6px solid var(--green);border-radius:8px;background:#eaf7f0;font-size:15px;color:var(--ink);}
-  .contract-hit.show{display:block;}
-  .contract-hit .ch-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:3px 0;}
-  .contract-hit .ch-badge{background:var(--green);color:#fff;font-size:13px;padding:2px 10px;border-radius:10px;white-space:nowrap;}
-  .contract-hit .ch-note{color:var(--ink-dim);font-size:14px;word-break:break-all;}
-  .contract-hit .ch-more{color:var(--ink-dim);font-size:13px;}
-  .link-del{background:none;border:none;color:var(--ink-dim);cursor:pointer;font-size:13px;text-decoration:underline;font-family:var(--sans);}
-  .link-del:hover{color:var(--red);}
-
-  /* bottom mobile nav */
-  .bottom-nav{
-    display:none;position:fixed;left:0;right:0;bottom:0;z-index:100;
-    background:var(--navy);border-top:none;box-shadow:0 -2px 10px rgba(30,58,95,.2);
-    padding:6px 6px calc(6px + env(safe-area-inset-bottom));
-  }
-  .bn-btn{
-    flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-    background:transparent;border:none;color:rgba(255,255,255,.7);padding:8px 4px;border-radius:8px;font-size:11px;
-  }
-  .bn-btn.active{color:#fff;background:rgba(255,255,255,.16);}
-  .bn-icon{font-size:19px;line-height:1;}
-
-  /* mobile cards */
-  .mobile-cards{display:none;}
-  .deal-card{
-    background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;
-    box-shadow:0 1px 2px rgba(30,58,95,.05);
-  }
-  .deal-card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;}
-  .deal-card-title{font-family:var(--mono);color:var(--orange);font-size:17px;white-space:nowrap;}
-  .deal-card-sub{color:var(--ink-dim);font-size:14px;margin-bottom:6px;}
-  .deal-card-row{font-size:14px;color:var(--ink-dim);margin-bottom:3px;}
-  .deal-card-row b{color:var(--ink);}
-  .deal-card-cust{font-size:14px;margin:2px 0;}
-  .deal-card-actions{display:flex;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line-soft);}
-  .deal-card-actions button{
-    flex:1;background:var(--panel-alt);border:1px solid var(--line);color:var(--ink);
-    padding:9px;border-radius:8px;font-size:13px;font-family:var(--sans);
-  }
-  .deal-card-actions button.dc-del{color:var(--red);border-color:#f0c4c9;background:#fff;}
-
-  @media (max-width: 880px){
-    .stat-row{grid-template-columns:repeat(3,1fr);}
-    .grid2{grid-template-columns:1fr;}
-    .row2,.row3{grid-template-columns:1fr;}
-  }
-
-  /* スマホ：カードの折りたたみ */
-  .card.mobile-collapse > h2{cursor:default;}
-  .collapse-mark{display:none;}
-
-  /* スマホ：先頭へ戻る */
-  .to-top{
-    display:none;position:fixed;right:14px;bottom:96px;z-index:120;
-    width:44px;height:44px;border-radius:50%;border:none;
-    background:var(--navy);color:#fff;font-size:20px;line-height:1;
-    box-shadow:0 3px 10px rgba(30,58,95,.35);cursor:pointer;
-    opacity:0;pointer-events:none;transition:opacity .2s;
-  }
-  .to-top.show{opacity:1;pointer-events:auto;}
-
-  .mobile-only-sel{display:none;}
-
-  @media (max-width: 640px){
-    body{padding-bottom:74px;}
-
-    /* --- ヘッダーを薄く --- */
-    .rail-inner{padding:9px 12px 8px;}
-    .brand-title{font-size:18px;gap:7px;}
-    .brand-title .ver{font-size:10px;padding:1px 6px;}
-    .clock b{font-size:14px;}
-    .clock span{display:none;}
-
-    /* --- 下部ナビを低く --- */
-    .bottom-nav{padding:3px 6px calc(3px + env(safe-area-inset-bottom));}
-    .bn-btn{padding:5px 4px;font-size:10px;gap:1px;}
-    .bn-icon{font-size:16px;}
-
-    /* --- 統計カードを1行表示に --- */
-    .stat-card{padding:7px 10px;}
-    .stat-card .n{font-size:19px;}
-    .stat-card .l{font-size:11px;}
-
-    /* --- カードの余白を詰める --- */
-    .panel{padding:10px 0 0;}
-    .card{padding:11px 11px;margin-bottom:10px;border-radius:10px;}
-    .card h2{font-size:15px;margin-bottom:9px;}
-
-    /* --- 店舗はタブではなくセレクトにして1行分節約 --- */
-    #dealStoreTabs{display:none;}
-    .mobile-only-sel{display:block;}
-
-    /* --- タブを低く --- */
-    .cat-tabs{margin-bottom:9px;padding-bottom:0;flex-wrap:wrap;overflow-x:visible;gap:5px;}
-    .cat-tab-btn{padding:5px 11px;font-size:13px;}
-    /* カテゴリもセレクトに寄せて、タブの折り返しで高さを食わないようにする */
-    #categoryTabs{display:none;}
-
-    /* --- 商談カードを圧縮 --- */
-    .deal-card{padding:10px 12px;margin-bottom:8px;}
-    .deal-card-top{margin-bottom:4px;}
-    .deal-card-title{font-size:19px;}
-    .deal-card-sub{font-size:13px;margin-bottom:4px;gap:5px;}
-    .deal-card-row{font-size:13px;margin-bottom:2px;line-height:1.4;}
-    .deal-card-cust{font-size:14px;line-height:1.4;margin:1px 0;}
-    .deal-card-actions{margin-top:8px;padding-top:8px;gap:8px;}
-    .deal-card-actions button{font-size:14px;padding:9px;}
-
-    /* 折りたたみ：見出しをタップで開閉する */
-    .card.mobile-collapse > h2{
-      cursor:pointer;margin-bottom:0;display:flex;align-items:center;
-      justify-content:space-between;gap:8px;padding:2px 0;flex-wrap:wrap;
-    }
-    .card.mobile-collapse > h2 > span:not(.collapse-mark){flex:1 1 auto;min-width:0;}
-    .card.mobile-collapse:not(.collapsed) > h2{margin-bottom:14px;}
-    .card.mobile-collapse.collapsed > *:not(h2){display:none !important;}
-    .collapse-mark{
-      display:inline-block;flex:none;color:var(--navy);font-size:13px;
-      transition:transform .15s;
-    }
-    .card.mobile-collapse.collapsed .collapse-mark{transform:rotate(-90deg);}
-
-    .to-top{display:block;bottom:78px;right:12px;width:40px;height:40px;font-size:18px;}
-
-
-
-    /* 商談カード：バッジ類を折り返す */
-    .deal-card-sub{display:flex;flex-wrap:wrap;align-items:center;gap:6px;}
-    .deal-card-top{position:sticky;}
-
-    /* 一括登録のプレビューを読みやすく */
-    .bulk-hint{font-size:14px;}
-    .wrap{padding:0 12px;}
-    .brand-eyebrow{display:none;}
-    .brand-sub{display:none;}
-    .tabs{display:none;}
-    .bottom-nav{display:flex;}
-    .card h2 span{font-size:13px;}
-    .card h2 #exportBtn, .card h2 button{display:block !important;float:none !important;margin:10px 0 0;width:100%;font-size:15px;}
-    /* 7枚あるので横スクロールだと見落とす。2列で全部見せる */
-    .stat-row{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:16px;}
-    .stat-card{padding:10px 12px;display:flex;align-items:baseline;gap:8px;}
-    .stat-card .n{font-size:22px;}
-    .stat-card .l{font-size:12px;margin-top:0;}
-    /* 横スクロールは使わず折り返す */
-    .cat-tabs{flex-wrap:wrap;overflow-x:visible;gap:5px;}
-    .filters{
-      flex-direction:column;gap:8px;
-      position:sticky;top:0;z-index:5;
-      background:var(--panel);padding:10px 0 8px;margin:0 0 10px;
-      box-shadow:0 6px 8px -8px rgba(30,58,95,.35);
-    }
-    .filters{flex-direction:row;flex-wrap:wrap;gap:6px;padding:8px 0 6px;margin-bottom:8px;}
-    .filters input[type=text]{width:100%;flex:1 0 100%;font-size:16px;padding:9px 11px;}
-    .filters select{flex:1 1 0;min-width:0;font-size:13px;padding:8px 6px;}
-    .deals-scroll{display:none;}
-    .mobile-cards{display:block;}
-    /* 成約車両は表のまま見せる（横には広げない） */
-    .contract-scroll table{font-size:13px;}
-    .contract-scroll th,.contract-scroll td{padding:7px 5px;}
-    table{font-size:15px;}
-    .field input,.field select,.field textarea{font-size:16px;padding:12px;}
-    .form-actions{display:flex;flex-wrap:wrap;gap:8px;}
-    .btn{flex:1;min-width:0;text-align:center;font-size:16px;padding:14px 10px;}
-    .form-actions .form-msg{margin-left:0;width:100%;order:3;font-size:14px;text-align:center;}
-    .dl-item,.small-list-item{flex-wrap:wrap;row-gap:6px;font-size:16px;padding:11px 0;}
-    .cust{font-size:14px;}
-    .week-tag,.cat-tag{font-size:13px;}
-    .hot{font-size:14px;}
-    .store-badge{font-size:13px;}
-    .stockno{font-size:16px;}
-    .empty{font-size:15px;}
-    .footnote{font-size:12px;}
-  }
-
-  @media (max-width: 400px){
-    .wrap{padding:0 10px;}
-    .card{padding:13px 11px;}
-    .stat-card{min-width:108px;padding:10px 11px;}
-  }
+@media (max-width:900px){
+  .kpis{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:640px){
+  body{font-size:15px}
+  .bar-in{padding:8px 12px}
+  .month{width:100%;justify-content:space-between}
+  .month select{flex:1}
+  .tabs{width:100%}
+  .tabs button{flex:1;padding:7px 0}
+  main{padding:12px 12px 4px}
+  .hero{grid-template-columns:1fr}
+  .big{font-size:36px}
+  .kpis{grid-template-columns:repeat(2,1fr);gap:10px}
+  .grid{grid-template-columns:1fr}
+  .menu-row{grid-template-columns:7em 1fr 4.8em 3.4em;gap:6px;font-size:14px}
+  .chart svg,.chart-unit{display:none}
+  .trend-list{display:block}
+  .yoy th,.yoy td{padding:7px 3px;font-size:13px}
+  .yoy td:first-child{font-size:12px}
+  .tabs button{font-size:14px}
+  .rp-head{display:none}
+  .rk-main .rk-row{grid-template-columns:2.4em 1fr 5.5em}
+  .rk-main .rk-bar{grid-column:2/-1;grid-row:2}
+  .rp-row{grid-template-columns:repeat(3,1fr);padding:12px}
+  .rp-name,.rp-profit{grid-column:1/-1}
+  .rp-cell{text-align:left;background:var(--soft);border-radius:8px;padding:5px 9px}
+  .rp-profit{background:none;padding:0}
+  .rp-cell .k{display:block;font-size:12px;color:var(--muted)}
+  .rp-profit .k{display:none}
+  .rp-profit .v{font-size:22px}
+  .rp-profit .r{display:inline;margin-left:8px}
+  .rp-fb{background:#fff;border:1px solid var(--line);border-left:4px solid var(--navy2)}
+  .dt-grid{grid-template-columns:1fr}
+  .dt-money{text-align:left}
+  .gap-row,.gap-scale{grid-template-columns:5.4em 1fr 5.8em 3.2em;gap:6px}
+  .gap-row{font-size:13px}
+  .yoy tbody tr:first-child td{font-size:15px}
+}
+@media (max-width:400px){
+  .cells{grid-template-columns:repeat(2,1fr)}
+  .kpi .v{font-size:22px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .prog i{transition:width .4s ease}
+}
 </style>
 </head>
 <body>
-<div class="rail">
-  <div class="rail-inner">
-    <div>
-      <p class="brand-eyebrow">DEAL BOARD / 車輌商談管理</p>
-      <h1 class="brand-title">商談ボード <span class="ver">v1.2</span></h1>
-      <p class="brand-sub">在庫車輌の商談状況をリアルタイムに共有します・入力データはGoogleスプレッドシートに自動保存されます</p>
-    </div>
-    <div class="clock"><b id="clockTime">--:--</b><span id="clockDate">----/--/--</span></div>
+<header>
+  <div class="head-in">
+    <h1>バリューチェーン実績</h1>
+    <p>グットラックshima　アシスト営業の月次サマリー</p>
   </div>
-  <div class="wrap">
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="dash">▤ ダッシュボード</button>
-      <button class="tab-btn" data-tab="all">☰ 商談全件</button>
-      <button class="tab-btn" data-tab="form">＋ 入力フォーム</button>
+</header>
+
+<div class="bar">
+  <div class="bar-in">
+    <div class="month">
+      <button type="button" id="prev" aria-label="前の月">‹</button>
+      <select id="monthSel" aria-label="対象月"></select>
+      <button type="button" id="next" aria-label="次の月">›</button>
+    </div>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-tab="overall" aria-selected="true">全体</button>
+      <button type="button" role="tab" data-tab="stores" aria-selected="false">店舗別</button>
+      <button type="button" role="tab" data-tab="people" aria-selected="false">個人</button>
+      <button type="button" role="tab" data-tab="report" aria-selected="false">成績表</button>
     </div>
   </div>
 </div>
 
-<nav class="bottom-nav">
-  <button class="tab-btn bn-btn active" data-tab="dash"><span class="bn-icon">▤</span><span>ダッシュボード</span></button>
-  <button class="tab-btn bn-btn" data-tab="all"><span class="bn-icon">☰</span><span>全件</span></button>
-  <button class="tab-btn bn-btn" data-tab="form"><span class="bn-icon">＋</span><span>入力</span></button>
-</nav>
+<main id="view"><div class="msg"><b>読み込み中です</b>スプレッドシートから集計しています。</div></main>
 
-<div class="sync-toast" id="syncToast"></div>
-<button class="to-top" id="toTop" aria-label="先頭へ戻る">↑</button>
-
-<div class="wrap">
-
-  <!-- FORM PANEL -->
-  <div class="panel" id="panel-form">
-    <div class="grid2">
-      <div>
-        <div class="card">
-          <h2 id="formTitle">新規商談を登録 <span>在庫番号・車輌・お客様情報を入力してください</span></h2>
-          <form id="dealForm">
-            <input type="hidden" id="f_id">
-            <input type="hidden" id="f_c2">
-            <input type="hidden" id="f_c3">
-
-            <div class="row2">
-              <div class="field">
-                <label>カテゴリ（分類）</label>
-                <select id="f_category">
-                  <option>平ボディ</option>
-                  <option>クレーン</option>
-                  <option>ダンプ</option>
-                  <option>セルフ</option>
-                  <option>バン</option>
-                  <option>ウイング</option>
-                  <option>冷蔵冷凍</option>
-                  <option>トラクタ</option>
-                  <option>新車</option>
-                  <option>その他</option>
-                </select>
-              </div>
-              <div class="field">
-                <label>店舗（商談を行っている店舗）</label>
-                <select id="f_store"></select>
-              </div>
-            </div>
-
-            <div class="row2">
-              <div class="field">
-                <label>在庫番号</label>
-                <input type="text" id="f_stock_no" placeholder="例）1193 / E672 / 在庫前">
-              </div>
-              <div class="field">
-                <label>車輌（型式）</label>
-                <input type="text" id="f_vehicle" placeholder="例）FU74HZ">
-              </div>
-            </div>
-
-            <div class="row3">
-              <div class="field">
-                <label>HOT度</label>
-                <select id="f_hot"></select>
-              </div>
-              <div class="field">
-                <label>商談日</label>
-                <input type="date" id="f_deal_date">
-              </div>
-              <div class="field">
-                <label>営業担当</label>
-                <select id="f_rep"></select>
-              </div>
-            </div>
-
-            <div class="field">
-              <label>商談期限</label>
-              <textarea id="f_deadline_note" placeholder="例）銀行審査 24日まで"></textarea>
-            </div>
-
-            <div class="customer-block">
-              <div class="field">
-                <label>お客様名</label>
-                <input type="text" id="f_c1" placeholder="例）若杉自動車 高橋様">
-              </div>
-            </div>
-
-            <div class="form-actions">
-              <button type="submit" class="btn btn-primary" id="submitBtn">この内容で登録する</button>
-              <button type="button" class="btn btn-ghost" id="clearBtn">クリア</button>
-              <span class="form-msg" id="formMsg"></span>
-            </div>
-          </form>
-        </div>
-
-        <div class="card mobile-collapse">
-          <h2>成約車両を登録 <span>ご成約車輌（週次）</span></h2>
-          <form id="contractForm">
-            <input type="hidden" id="ct_id">
-            <div class="row2">
-              <div class="field">
-                <label>成約週</label>
-                <select id="ct_week">
-                  <option>1週目</option>
-                  <option>2週目</option>
-                  <option>3週目</option>
-                  <option>4週目</option>
-                  <option>5週目</option>
-                </select>
-              </div>
-              <div class="field">
-                <label>在庫番号</label>
-                <input type="text" id="ct_stock_no" placeholder="例）3578">
-              </div>
-            </div>
-            <div class="field">
-              <label>備考</label>
-              <input type="text" id="ct_note" placeholder="任意">
-            </div>
-            <div class="form-actions">
-              <button type="submit" class="btn btn-primary">成約車両を登録する</button>
-              <span class="form-msg" id="ctMsg"></span>
-            </div>
-          </form>
-        </div>
-
-        <div class="card mobile-collapse">
-          <h2>入札会エントリーを登録 <span>店舗・会場・出品車輌</span></h2>
-          <form id="auctionForm">
-            <input type="hidden" id="au_id">
-            <div class="row2">
-              <div class="field">
-                <label>入札会場・区分</label>
-                <select id="au_venue"></select>
-              </div>
-              <div class="field">
-                <label>店舗</label>
-                <select id="au_store"></select>
-              </div>
-            </div>
-            <div class="row3">
-              <div class="field">
-                <label>HOT度</label>
-                <select id="au_hot"></select>
-              </div>
-              <div class="field">
-                <label>営業担当</label>
-                <input type="text" id="au_rep" placeholder="任意（自由入力）">
-              </div>
-              <div class="field">
-                <label>商談日</label>
-                <input type="date" id="au_deal_date">
-              </div>
-            </div>
-            <div class="field">
-              <label>出品予定車輌（在庫番号をカンマ区切り）</label>
-              <textarea id="au_stocks" placeholder="例）1228, 1193, 1226, E672" style="min-height:70px;"></textarea>
-            </div>
-            <div class="field">
-              <label>備考（開催日・取消期限など）</label>
-              <input type="text" id="au_note" placeholder="例）開催日11/10　取り消し期限11/6迄">
-            </div>
-            <div class="field bulk-opt">
-              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
-                <input type="checkbox" id="au_bulk" checked style="width:auto;">
-                商談一覧にも一括登録する
-              </label>
-              <p class="bulk-hint" id="auPreview">在庫番号を入力すると、登録される商談の内容がここに表示されます</p>
-            </div>
-            <div class="form-actions">
-              <button type="submit" class="btn btn-primary">入札会エントリーを登録する</button>
-              <span class="form-msg" id="auMsg"></span>
-            </div>
-          </form>
-        </div>
-
-        <div class="card mobile-collapse">
-          <h2>HOT度の凡例</h2>
-          <div class="legend">
-            <div class="item"><span class="hot hot-5">5</span> 回収待ち</div>
-            <div class="item"><span class="hot hot-3">3</span> 承認車輛</div>
-            <div class="item"><span class="hot hot-1">1</span> 成り行き・提案中</div>
-            <div class="item"><span class="hot hot-AA">AA</span> 入札会</div>
-            <div class="item"><span class="hot hot-移動">移動</span> 店舗間移動</div>
-            <div class="item"><span class="hot hot-ラジコン">ラジコン</span> 未確認</div>
-          </div>
-        </div>
-
-        <div class="card mobile-collapse">
-          <h2>店舗の色分け</h2>
-          <div class="store-legend" id="storeLegend"></div>
-        </div>
-      </div>
-
-      <div>
-        <div class="card">
-          <h2>既存の商談を編集 <span>クリックで呼び出し</span></h2>
-          <div class="field"><input type="text" id="quickSearch" placeholder="在庫番号・車輌・お客様名で検索"></div>
-          <div class="contract-hit" id="contractHitQuick"></div>
-          <div id="quickList" style="max-height:340px;overflow:auto;"></div>
-        </div>
-
-        <div class="card mobile-collapse">
-          <h2>成約車両一覧</h2>
-          <div id="contractList" style="max-height:260px;overflow:auto;"></div>
-        </div>
-
-        <div class="card mobile-collapse">
-          <h2>入札会エントリー一覧</h2>
-          <div id="auctionList" style="max-height:260px;overflow:auto;"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- DASHBOARD PANEL -->
-  <div class="panel active" id="panel-dash">
-    <div class="stat-row" id="statRow"></div>
-
-    <div class="grid2">
-      <div>
-        <div class="card mobile-collapse" id="dealListCard">
-          <h2>商談一覧 <span id="tableCount"></span>
-            <span class="sync-info" id="syncInfo"><span class="dot"></span>読み込み中…<button type="button" id="refreshBtn">今すぐ更新</button></span>
-            <button id="exportBtn" class="btn btn-ghost" style="float:right;padding:6px 12px;font-size:13px;">⬇ 全データをバックアップ（JSON）</button>
-          </h2>
-          <div class="cat-tabs" id="categoryTabs"></div>
-          <div class="cat-tabs" id="dealStoreTabs"></div>
-          <div class="filters">
-            <input type="text" id="searchInput" placeholder="在庫番号・車輌・お客様名で検索">
-            <select id="filterHot">
-              <option value="">全HOT度</option>
-              <option value="5">5 回収待ち</option>
-              <option value="3">3 承認車輛</option>
-              <option value="1">1 提案中</option>
-              <option value="AA">AA 入札会</option>
-              <option value="移動">移動</option>
-              <option value="ラジコン">ラジコン</option>
-            </select>
-            <select id="filterRep"></select>
-            <select id="filterStoreSel" class="mobile-only-sel"></select>
-            <select id="filterCatSel" class="mobile-only-sel"></select>
-          </div>
-          <div class="contract-hit" id="contractHit"></div>
-          <div class="table-scroll deals-scroll">
-          <table class="deal-table">
-            <colgroup>
-              <col class="c-stock"><col class="c-cat"><col class="c-hot">
-              <col class="c-rep"><col class="c-cust"><col class="c-note"><col class="c-act">
-            </colgroup>
-            <thead><tr>
-              <th>在庫番号 / 車輌</th><th>カテゴリ / 店舗</th><th>HOT</th>
-              <th>営業 / 商談日</th><th>お客様</th><th>期限</th><th></th>
-            </tr></thead>
-            <tbody id="tableBody"></tbody>
-          </table>
-          </div>
-          <div class="mobile-cards" id="tableCardsMobile"></div>
-          <div class="more-wrap" id="moreWrap" style="display:none;">
-            <button type="button" class="btn-more" id="moreBtn"></button>
-          </div>
-          <div class="empty" id="tableEmpty" style="display:none;">該当する商談がありません</div>
-        </div>
-
-        <div class="card mobile-collapse">
-          <h2>成約車両（週次）</h2>
-          <div class="cat-tabs" id="contractTabs"></div>
-          <div class="table-scroll contract-scroll" style="max-height:340px;">
-            <table style="table-layout:auto;">
-              <thead><tr><th>週</th><th>在庫番号</th><th>備考</th><th></th></tr></thead>
-              <tbody id="dashContractBody"></tbody>
-            </table>
-          </div>
-          <div class="empty" id="dashContractEmpty" style="display:none;">登録された成約車両がありません</div>
-        </div>
-
-        <div class="card mobile-collapse">
-          <h2>入札会エントリー</h2>
-          <div class="cat-tabs" id="auctionTabs"></div>
-          <div id="dashAuctionList" style="max-height:340px;overflow-y:auto;"></div>
-        </div>
-      </div>
-
-      <div>
-        <div class="card mobile-collapse">
-          <h2>長期化している商談 <span>商談日からの経過日数</span></h2>
-          <div id="deadlineList"></div>
-        </div>
-        <div class="card mobile-collapse">
-          <h2>営業担当別 商談件数</h2>
-          <div id="repBars" style="max-height:330px;overflow-y:auto;"></div>
-        </div>
-        <div class="card mobile-collapse">
-          <h2>店舗別 商談件数</h2>
-          <div id="storeBars"></div>
-        </div>
-        <div class="card mobile-collapse">
-          <h2>回収待ち <span>HOT度 5</span></h2>
-          <div id="hot5List" style="max-height:380px;overflow-y:auto;"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ALL DEALS PANEL -->
-  <div class="panel" id="panel-all">
-    <div class="card" id="allCard">
-      <h2>商談全件 <span id="allCount"></span></h2>
-      <div class="filters filters-all">
-        <input type="text" id="searchInputAll" placeholder="在庫番号・車輌・お客様名で検索">
-        <select id="filterCatAll"></select>
-        <select id="filterStoreAll"></select>
-        <select id="filterHotAll">
-          <option value="">全HOT度</option>
-          <option value="5">5 回収待ち</option>
-          <option value="3">3 承認車輛</option>
-          <option value="1">1 提案中</option>
-          <option value="AA">AA 入札会</option>
-          <option value="移動">移動</option>
-          <option value="ラジコン">ラジコン</option>
-        </select>
-        <select id="filterRepAll"></select>
-        <select id="sortAll">
-          <option value="stock">並び：在庫番号順</option>
-          <option value="elapsed">並び：経過日数が長い順</option>
-          <option value="date_desc">並び：商談日が新しい順</option>
-          <option value="date_asc">並び：商談日が古い順</option>
-          <option value="hot">並び：HOT度順</option>
-          <option value="rep">並び：営業担当順</option>
-        </select>
-        <button type="button" class="btn-reset" id="resetAll">絞り込みを解除</button>
-      </div>
-      <div class="contract-hit" id="contractHitAll"></div>
-      <div class="table-scroll all-scroll">
-        <table class="deal-table">
-          <colgroup>
-            <col class="c-stock"><col class="c-cat"><col class="c-hot">
-            <col class="c-rep"><col class="c-cust"><col class="c-note"><col class="c-act">
-          </colgroup>
-          <thead><tr>
-            <th>在庫番号 / 車輌</th><th>カテゴリ / 店舗</th><th>HOT</th>
-            <th>営業 / 商談日</th><th>お客様</th><th>期限</th><th></th>
-          </tr></thead>
-          <tbody id="tableBodyAll"></tbody>
-        </table>
-      </div>
-      <div class="mobile-cards" id="tableCardsAll"></div>
-      <div class="empty" id="tableEmptyAll" style="display:none;">該当する商談がありません</div>
-    </div>
-  </div>
-
-  <p class="footnote">&copy;M-Creative Lounge合同会社</p>
-</div>
+<footer>
+  <span id="updated"></span>
+  <span>©M-Creative Lounge合同会社</span>
+</footer>
 
 <script>
-(function(){
-  // ▼▼▼ Google Apps Script の「ウェブアプリ」デプロイURL ▼▼▼
-  const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbyGZgBv1MI17IIfOrX04Gy79YEhrZggp_HR8Mee2r7wNPaAeuGz48OTgsjPxsABcRPRpg/exec';
-  // ▲▲▲ ここまで ▲▲▲
+// GASウェブアプリのURL（デプロイ後に貼り替え）
+const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbzd-c4_kdvbAv4mH4rFDvypG0It779UlB1CRr-PUScITIm2ud-TGDUszWswsV3JSRZiAg/exec';
 
-  let deals = [];
-  let contracted = [];
-  let auctions = [];
-  let editingId = null;
-  let editingBase = null;   // 編集を開いた時点の updated_at（競合判定の基準）
-  let apiReady = GAS_API_URL && GAS_API_URL.indexOf('https://') === 0;
+const state = { data: null, month: '', tab: 'overall', store: '', sort: 'store', open: {}, rpStore: '', detail: null };
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-  const CATS = ['平ボディ','クレーン','ダンプ','セルフ','バン','ウイング','冷蔵冷凍','トラクタ','新車','その他'];
+/* ---------- 指標の計算 ---------- */
+function metrics(x) {
+  const deals = x.deals1 + x.deals2;
+  const props = x.props1 + x.deals2;           // ②は商談＝提案
+  const items = x.items1 + x.items2;
+  return {
+    profit: x.profit, deals, props, items, success: x.success, buy: x.buy,
+    propRate: deals ? props / deals : null,
+    successRate: items ? x.success / items : null,
+    itemsPer: props ? items / props : null,
+    avgProfit: x.success ? x.profit / x.success : null
+  };
+}
+function targetMetrics(t) {
+  if (!t) return null;
+  return Object.assign({}, t, {
+    propRate: t.deals ? t.props / t.deals : null,
+    successRate: t.items ? t.success / t.items : null
+  });
+}
+// 宮部コメントの仮採点：目標を上回った項目に加点（15点満点）
+const WEIGHTS = [['profit',4],['deals',3],['props',2],['propRate',1],['items',1],['success',2],['successRate',2]];
+function score(m, t) {
+  if (!t) return null;
+  return WEIGHTS.reduce((s, [k, w]) => s + (m[k] != null && t[k] != null && m[k] >= t[k] ? w : 0), 0);
+}
 
-  const STORES = ['北海道','宮城','福島','東京','新潟','愛知','大阪','岡山','福岡','リース'];
+/* ---------- 表示用 ---------- */
+const man = (v) => v == null ? '—' : (Math.round(v / 1000) / 10).toLocaleString('ja-JP', {maximumFractionDigits: 1});
+const pct = (v) => v == null ? '—' : Math.round(v * 100) + '%';
+const num = (v, d = 0) => v == null ? '—' : Number(v).toLocaleString('ja-JP', {minimumFractionDigits: d, maximumFractionDigits: d});
+const ymShort = (ym) => ym.slice(2, 4) + '年' + Number(ym.slice(5)) + '月';
+const ymLabel = (ym) => ym.slice(0, 4) + '年' + Number(ym.slice(5)) + '月';
+const status = (v, t) => (v == null || t == null || !t) ? '' : (v >= t ? 'ok' : 'ng');
+function shift(ym, d) {
+  const dt = new Date(Number(ym.slice(0, 4)), Number(ym.slice(5)) - 1 + d, 1);
+  return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0');
+}
+function progress(actual, target) {
+  if (!target) return '';
+  const max = Math.max(actual, target) || 1;
+  const w = Math.min(100, actual / max * 100), g = target / max * 100;
+  return `<div class="prog" role="img" aria-label="目標に対して${pct(actual / target)}"><i class="${actual >= target ? 'ok' : ''}" style="width:${w}%"></i><b style="left:calc(${g}% - 1.5px)"></b></div>`;
+}
+function cell(label, v, t, fmt) {
+  const st = t == null ? '' : status(v, t);
+  return `<div class="cell ${st}"><div class="k">${label}</div><div class="v">${fmt(v)}</div>${t == null ? '' : `<div class="t">目標 ${fmt(t)}</div>`}</div>`;
+}
 
-  const STORE_COLORS = {
-    '北海道':'#7030A0', '宮城':'#0070C0', '福島':'#00A5B5', '東京':'#8FB4DE',
-    '新潟':'#38761D', '愛知':'#D9A400', '大阪':'#8CC63F', '岡山':'#C026A8',
-    '福岡':'#E26B0A', 'リース':'#D98BC9'
+/* ---------- 全体 ---------- */
+function renderOverall() {
+  const d = state.data, ym = state.month, o = d.overall[ym], g = d.goals;
+  const m = metrics(o);
+  const prev = d.overall[shift(ym, -1)];
+  const yoy = o.profitPrevYear;
+  const mom = prev ? prev.profit : null;
+  const diff = (a, b) => (b == null || !b) ? '<strong>—</strong>' : `<strong class="${a >= b ? 'up' : 'down'}">${a >= b ? '+' : ''}${Math.round((a / b - 1) * 100)}%</strong>`;
+
+  const kpi = (label, v, goal, fmt, goalTxt) => {
+    const st = status(v, goal);
+    return `<div class="kpi ${st}"><div class="lbl">${label}</div><div class="v">${fmt(v)}</div><div class="g">${goalTxt}${st ? `　<em>${st === 'ok' ? '達成' : '未達'}</em>` : ''}</div></div>`;
   };
 
-  // 営業担当マスタ。Code.gs の SALES_REPS と必ず一致させること
-  const SALES_REPS = [
-    '草場','平賀','平井','西坂','石井','横山','伊藤','中澤','佐藤','阿部','荒居','泉',
-    '吉尾','門馬','加藤岳','安東','大西','村上','加藤快','鈴木','斎藤','石川','新田','上原',
-    '石崎','杉','高野','靖頼'  // リース部（2026-12-08追加）
-  ];
-
-  const UNSET = '__none__';
-
-  // HOT度の選択肢（新規商談・入札会エントリーで共通）
-  const HOT_OPTIONS = [
-    {v:'1',      t:'1（成り行き・提案中）'},
-    {v:'3',      t:'3（承認車輛）'},
-    {v:'5',      t:'5（回収待ち）'},
-    {v:'AA',     t:'AA（入札会）'},
-    {v:'移動',   t:'移動（店舗間移動）'},
-    {v:'ラジコン', t:'ラジコン（未確認）'},
-    {v:'',       t:'未設定'}
-  ];
-
-  // 入札会場・区分。Code.gs の VENUES と必ず一致させること
-  const VENUES = ['サミット','イースト','オールジャパン','北関','常務',
-                  'ビックスター','神戸AA','東京AA','小山AA','その他AA',
-                  'ふそうフェア','いすゞフェア','日野会',
-                  'その他入札会','その他展示会','未設定'];
-
-  // 在庫番号の頭文字からカテゴリを自動判定する
-  const STOCK_PREFIX_CATEGORY = {
-    '1':'平ボディ', '2':'クレーン', '3':'ダンプ', '5':'セルフ', '6':'バン',
-    '7':'ウイング', '8':'冷蔵冷凍', '9':'トラクタ', 'E':'その他'
-  };
-  function categoryFromStock(stockNo){
-    const head = stockKey(stockNo).charAt(0);
-    return STOCK_PREFIX_CATEGORY[head] || 'その他';
-  }
-
-  // ---------- API ----------
-  async function apiGet(type){
-    const res = await fetch(GAS_API_URL + '?type=' + encodeURIComponent(type));
-    const json = await res.json();
-    if(!json.ok) throw new Error(json.error || 'API error');
-    return json.data || [];
-  }
-  async function apiUpsert(type, record, baseUpdatedAt){
-    const res = await fetch(GAS_API_URL, {
-      method:'POST',
-      headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body: JSON.stringify({type, action:'upsert', record, baseUpdatedAt})
-    });
-    const json = await res.json();
-    if(!json.ok){
-      const err = new Error(json.message || json.error || 'API error');
-      err.code = json.error;          // 'conflict' / 'busy' など
-      err.current = json.current;     // 競合時のサーバー側の最新内容
-      throw err;
-    }
-    return json.result;
-  }
-  async function apiBulkUpsert(type, records){
-    const res = await fetch(GAS_API_URL, {
-      method:'POST',
-      headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body: JSON.stringify({type, action:'bulkUpsert', records})
-    });
-    const json = await res.json();
-    if(!json.ok) throw new Error(json.message || json.error || 'API error');
-    return json.result;
-  }
-  async function apiBulkDelete(type, ids){
-    const res = await fetch(GAS_API_URL, {
-      method:'POST',
-      headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body: JSON.stringify({type, action:'bulkDelete', ids})
-    });
-    const json = await res.json();
-    if(!json.ok) throw new Error(json.message || json.error || 'API error');
-    return json.result;
-  }
-
-  async function apiDelete(type, id){
-    const res = await fetch(GAS_API_URL, {
-      method:'POST',
-      headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body: JSON.stringify({type, action:'delete', id})
-    });
-    const json = await res.json();
-    if(!json.ok) throw new Error(json.error || 'API error');
-    return json.result;
-  }
-
-  async function loadAll(){
-    if(!apiReady){ showApiWarning(); return; }
-    try{
-      [deals, contracted, auctions] = await Promise.all([
-        apiGet('deals'), apiGet('contracted'), apiGet('auctions')
-      ]);
-      deals.forEach(d=>{ d.store = normStore(d.store); d.rep = normRep(d.rep); });
-      sortDeals();
-      lastSignature = dataSignature();
-      lastSyncedAt = new Date();
-    }catch(e){
-      console.error(e);
-      showApiWarning('データの取得に失敗しました: ' + e.message);
-    }
-  }
-
-  // ---------- 自動同期（複数人での同時利用） ----------
-  const SYNC_INTERVAL_MS = 30000;   // 30秒ごとに差分を確認する
-  let lastSignature = '';
-  let lastSyncedAt = null;
-  let syncing = false;
-  let saving = false;               // 保存中は同期を止めて取り違えを防ぐ
-
-  /** 中身が変わったかどうかを判定するための簡易シグネチャ */
-  function dataSignature(){
-    const d = deals.map(x=>[x.id,x.updated_at,x.stock_no,x.hot,x.store,x.rep,
-                            x.deal_date,x.deadline_note,x.customer1,x.customer2,x.customer3].join('|')).join('/');
-    const c = contracted.map(x=>[x.id,x.week,x.stock_no,x.note].join('|')).join('/');
-    const a = auctions.map(x=>[x.id,x.store,x.venue,x.stock_nos,x.note].join('|')).join('/');
-    return d + '#' + c + '#' + a;
-  }
-
-  function showSyncToast(text){
-    const el = document.getElementById('syncToast');
-    el.textContent = text;
-    el.classList.add('show');
-    clearTimeout(el._t);
-    el._t = setTimeout(()=>el.classList.remove('show'), 2600);
-  }
-
-  function renderSyncInfo(isError){
-    const el = document.getElementById('syncInfo');
-    if(!el) return;
-    let label;
-    if(isError){
-      label = '更新に失敗しました';
-    }else if(lastSyncedAt){
-      const hh = String(lastSyncedAt.getHours()).padStart(2,'0');
-      const mm = String(lastSyncedAt.getMinutes()).padStart(2,'0');
-      const ss = String(lastSyncedAt.getSeconds()).padStart(2,'0');
-      label = '最終同期 ' + hh + ':' + mm + ':' + ss;
-    }else{
-      label = '読み込み中…';
-    }
-    el.classList.toggle('stale', !!isError);
-    el.innerHTML = '<span class="dot"></span>' + label
-      + '<button type="button" id="refreshBtn">今すぐ更新</button>';
-    el.querySelector('#refreshBtn').addEventListener('click', ()=> syncNow(true));
-  }
-
-  /**
-   * サーバーの最新内容を取り込む。
-   * 中身が変わっていなければ再描画しない（スクロール位置や操作中の入力を乱さないため）。
-   */
-  async function syncNow(manual){
-    if(!apiReady || syncing || saving) return;
-    syncing = true;
-    try{
-      const [d, c, a] = await Promise.all([
-        apiGet('deals'), apiGet('contracted'), apiGet('auctions')
-      ]);
-      d.forEach(x=>{ x.store = normStore(x.store); x.rep = normRep(x.rep); });
-      const before = deals.length;
-      deals = d; contracted = c; auctions = a;
-      sortDeals();
-      lastSyncedAt = new Date();
-
-      const sig = dataSignature();
-      if(sig !== lastSignature){
-        lastSignature = sig;
-        const sc = document.querySelector('#panel-dash .table-scroll');
-        const top = sc ? sc.scrollTop : 0;
-        renderAll();
-        const sc2 = document.querySelector('#panel-dash .table-scroll');
-        if(sc2) sc2.scrollTop = top;
-        const diff = deals.length - before;
-        showSyncToast(diff > 0 ? ('他の端末で ' + diff + ' 件追加されました')
-                     : (diff < 0 ? ('他の端末で ' + Math.abs(diff) + ' 件削除されました')
-                                 : '他の端末の変更を反映しました'));
-      }else if(manual){
-        showSyncToast('最新の状態です');
-      }
-      renderSyncInfo(false);
-    }catch(e){
-      console.error(e);
-      renderSyncInfo(true);
-      if(manual) showSyncToast('更新に失敗しました');
-    }finally{
-      syncing = false;
-    }
-  }
-
-  function startAutoSync(){
-    setInterval(syncNow, SYNC_INTERVAL_MS);
-    // タブに戻ってきたとき・ウィンドウにフォーカスが戻ったときは即座に確認する
-    document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) syncNow(); });
-    window.addEventListener('focus', ()=> syncNow());
-  }
-
-  function showApiWarning(msg){
-    const text = msg || 'GAS_API_URL が未設定です。index.html 内の GAS_API_URL に、デプロイしたウェブアプリのURLを貼り付けてください。';
-    const box = document.createElement('div');
-    box.style.cssText = 'background:#fdecea;border:1px solid #d64550;color:#a33;padding:12px 16px;border-radius:8px;margin:16px 0;font-size:13px;';
-    box.textContent = '⚠ ' + text;
-    document.querySelector('.wrap').prepend(box);
-  }
-
-  // ---------- helpers ----------
-  function hotClass(h){
-    if(['AA','5','3','1','移動','ラジコン'].includes(h)) return 'hot-'+h;
-    return 'hot-other';
-  }
-  function hotLabel(h){
-    if(!h) return '<span class="hot hot-other">-</span>';
-    return '<span class="hot '+hotClass(h)+'">'+escapeHtml(h)+'</span>';
-  }
-  function escapeHtml(s){
-    if(s===undefined||s===null) return '';
-    return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  }
-  /**
-   * 在庫番号の昇順比較。
-   * 数字だけのものは数値として、英字を含むものは文字列として扱い、
-   * 1226 < 3625 < E672 < 在庫前 の順になるようにする。
-   */
-  function stockKey(v){
-    return String(v===undefined||v===null ? '' : v).replace(/\u3000/g,' ').trim().toUpperCase();
-  }
-  /**
-   * 並び順のグループ。
-   * 在庫番号の頭文字で判定し、「在庫前」のように番号が無いものは
-   * 登録されたカテゴリから判定して、同じ形状の中に入るようにする。
-   */
-  const STOCK_HEAD_GROUP = {'1':0, '2':1, '3':2, '5':3, '6':4, '7':5, '8':6, '9':7, 'E':9};
-
-  function stockGroup(d){
-    const head = stockKey(d.stock_no).charAt(0);
-    if(STOCK_HEAD_GROUP[head] !== undefined) return STOCK_HEAD_GROUP[head];
-    const ci = CATS.indexOf(d.category);
-    return ci >= 0 ? ci : 99;
-  }
-
-  /** グループ内での順番。番号が無いものは末尾に置く */
-  function stockRank(d){
-    const k = stockKey(d.stock_no);
-    if(/^[0-9]+$/.test(k)) return Number(k);
-    const m = k.match(/^E([0-9]+)/);
-    if(m) return Number(m[1]);
-    return Infinity;          // 在庫前・在庫前新車 など
-  }
-
-  /** 在庫番号順の比較。形状グループ → 番号 → 在庫前 → 商談日の新しい順 → id */
-  function compareForStock(a, b){
-      const g = stockGroup(a) - stockGroup(b);
-      if(g !== 0) return g;
-      const r = stockRank(a) - stockRank(b);
-      if(!isNaN(r) && r !== 0) return r;
-      const k = stockKey(a.stock_no).localeCompare(stockKey(b.stock_no), 'ja');
-      if(k !== 0) return k;
-      const dt = String(b.deal_date||'').localeCompare(String(a.deal_date||''));
-      if(dt !== 0) return dt;
-      // 最後は id で固定し、シート上の並び順に左右されないようにする
-      return String(a.id).localeCompare(String(b.id));
-  }
-
-  function sortDeals(){
-    deals.sort((a,b)=>{
-      const g = stockGroup(a) - stockGroup(b);
-      if(g !== 0) return g;
-
-      const r = stockRank(a) - stockRank(b);
-      if(!isNaN(r) && r !== 0) return r;
-
-      // 「在庫前」同士は在庫番号の文字列順
-      const k = stockKey(a.stock_no).localeCompare(stockKey(b.stock_no), 'ja');
-      if(k !== 0) return k;
-
-      // 同じ在庫番号の中は商談日の新しい順
-      return String(b.deal_date||'').localeCompare(String(a.deal_date||''));
-    });
-  }
-
-  function normStore(v){
-    const s = String(v===undefined||v===null ? '' : v).replace(/[※\s]/g,'');
-    return STORES.indexOf(s) >= 0 ? s : '';
-  }
-  function normRep(v){
-    const s = String(v===undefined||v===null ? '' : v).replace(/[\s\u3000]/g,'');
-    return SALES_REPS.indexOf(s) >= 0 ? s : '';
-  }
-  function storeColor(s){ return STORE_COLORS[normStore(s)] || 'transparent'; }
-  function storeBar(s){
-    const c = storeColor(s);
-    return c === 'transparent' ? '' : 'box-shadow: inset 4px 0 0 ' + c + ';';
-  }
-  function storeBadge(s){
-    const st = normStore(s);
-    if(!st) return '<span class="store-badge none"><span class="dot"></span>未設定</span>';
-    return '<span class="store-badge"><span class="dot" style="background:'+STORE_COLORS[st]+'"></span>'+escapeHtml(st)+'</span>';
-  }
-  function storeDot(s){
-    const st = normStore(s);
-    if(!st) return '<span class="store-dot none" title="店舗未設定"></span>';
-    return '<span class="store-dot" style="background:'+STORE_COLORS[st]+'" title="'+escapeHtml(st)+'"></span>';
-  }
-  function repTag(r){
-    const v = normRep(r);
-    if(!v) return '<span class="rep-tag none">未設定</span>';
-    return '<span class="rep-tag">'+escapeHtml(v)+'</span>';
-  }
-
-  function daysUntil(dateStr){
-    if(!dateStr) return null;
-    const d = new Date(dateStr+'T00:00:00');
-    if(isNaN(d)) return null;
-    const now = new Date();
-    now.setHours(0,0,0,0);
-    return Math.round((d-now)/86400000);
-  }
-  function fmtDate(dateStr){
-    if(!dateStr) return '';
-    const parts = String(dateStr).split('-');
-    if(parts.length!==3) return dateStr;
-    return parts[1]+'/'+parts[2];
-  }
-  function todayStr(){
-    const d = new Date();
-    return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-  }
-  function setMsg(elId, text, isErr){
-    const el = document.getElementById(elId);
-    el.textContent = text;
-    el.style.color = isErr ? 'var(--red)' : 'var(--green)';
-    if(text){ setTimeout(()=>{ if(el.textContent===text) el.textContent=''; }, 3500); }
-  }
-
-  // ---------- セレクト・凡例の初期化 ----------
-  function initSelects(){
-    document.getElementById('f_store').innerHTML =
-      '<option value="">（未設定）</option>' + STORES.map(s=>`<option value="${s}">${s}</option>`).join('');
-    document.getElementById('au_store').innerHTML =
-      '<option value="">（未設定）</option>' + STORES.map(s=>`<option value="${s}">${s}</option>`).join('');
-    document.getElementById('au_venue').innerHTML =
-      VENUES.map(v=>`<option value="${v}">${v}</option>`).join('');
-    document.getElementById('au_deal_date').value = todayStr();
-    document.getElementById('f_hot').innerHTML =
-      HOT_OPTIONS.map(o=>`<option value="${o.v}">${o.t}</option>`).join('');
-    document.getElementById('au_hot').innerHTML =
-      HOT_OPTIONS.map(o=>`<option value="${o.v}">${o.t}</option>`).join('');
-    document.getElementById('au_hot').value = 'AA';   // 入札会なので既定はAA
-    document.getElementById('f_rep').innerHTML =
-      '<option value="">（未設定）</option>' + SALES_REPS.map(s=>`<option value="${s}">${s}</option>`).join('');
-    document.getElementById('filterRep').innerHTML =
-      '<option value="">営業：すべて</option><option value="'+UNSET+'">営業：未設定</option>'
-      + SALES_REPS.map(s=>`<option value="${s}">営業：${s}</option>`).join('');
-    // スマホでは店舗タブの代わりにセレクトを使う（タブ1行分を節約するため）
-    document.getElementById('filterStoreSel').innerHTML =
-      '<option value="">店舗：すべて</option><option value="'+UNSET+'">店舗：未設定</option>'
-      + STORES.map(s=>`<option value="${s}">店舗：${s}</option>`).join('');
-    document.getElementById('filterCatSel').innerHTML =
-      '<option value="">分類：すべて</option>'
-      + CATS.map(c=>`<option value="${c}">分類：${c}</option>`).join('');
-    // 商談全件タブのセレクト
-    document.getElementById('filterCatAll').innerHTML =
-      '<option value="">全カテゴリ</option>'
-      + CATS.map(c=>`<option value="${c}">${c}</option>`).join('');
-    document.getElementById('filterStoreAll').innerHTML =
-      '<option value="">全店舗</option><option value="'+UNSET+'">店舗：未設定</option>'
-      + STORES.map(s=>`<option value="${s}">${s}</option>`).join('');
-    document.getElementById('filterRepAll').innerHTML =
-      '<option value="">営業：すべて</option><option value="'+UNSET+'">営業：未設定</option>'
-      + SALES_REPS.map(s=>`<option value="${s}">${s}</option>`).join('');
-
-    document.getElementById('storeLegend').innerHTML =
-      STORES.map(s=>`<div class="item"><span class="store-dot" style="background:${STORE_COLORS[s]}"></span>${s}</div>`).join('')
-      + '<div class="item"><span class="store-dot none"></span>未設定</div>';
-  }
-
-  // ---------- deal form ----------
-  function resetForm(){
-    editingId = null;
-    editingBase = null;
-    document.getElementById('f_id').value='';
-    document.getElementById('f_category').value='平ボディ';
-    document.getElementById('f_store').value='';
-    document.getElementById('f_rep').value='';
-    document.getElementById('f_stock_no').value='';
-    document.getElementById('f_vehicle').value='';
-    document.getElementById('f_hot').value='1';
-    document.getElementById('f_deal_date').value=todayStr();
-    document.getElementById('f_deadline_note').value='';
-    document.getElementById('f_c1').value='';
-    document.getElementById('f_c2').value='';
-    document.getElementById('f_c3').value='';
-    document.getElementById('formTitle').innerHTML = '新規商談を登録 <span>在庫番号・車輌・お客様情報を入力してください</span>';
-    document.getElementById('submitBtn').textContent = 'この内容で登録する';
-  }
-
-  function fillForm(deal){
-    editingId = deal.id;
-    editingBase = deal.updated_at || '';
-    document.getElementById('f_id').value = deal.id;
-    document.getElementById('f_category').value = deal.category || '平ボディ';
-    document.getElementById('f_store').value = normStore(deal.store);
-    document.getElementById('f_rep').value = normRep(deal.rep);
-    document.getElementById('f_stock_no').value = deal.stock_no || '';
-    document.getElementById('f_vehicle').value = deal.vehicle || '';
-    document.getElementById('f_hot').value = deal.hot || '';
-    document.getElementById('f_deal_date').value = deal.deal_date || '';
-    document.getElementById('f_deadline_note').value = deal.deadline_note || '';
-    document.getElementById('f_c1').value = deal.customer1 || '';
-    // お客様②③は入力欄から外したが、既存データは保持したまま送り返す
-    document.getElementById('f_c2').value = deal.customer2 || '';
-    document.getElementById('f_c3').value = deal.customer3 || '';
-    document.getElementById('formTitle').innerHTML = '商談を編集中 <span>在庫番号 '+escapeHtml(deal.stock_no)+'</span>';
-    document.getElementById('submitBtn').textContent = '変更を保存する';
-    document.querySelector('[data-tab="form"]').click();
-    window.scrollTo({top:0, behavior:'smooth'});
-  }
-
-  async function handleSubmit(e){
-    e.preventDefault();
-    if(!apiReady){ showApiWarning(); return; }
-    const stock_no = document.getElementById('f_stock_no').value.trim();
-    if(!stock_no){ setMsg('formMsg', '在庫番号を入力してください', true); return; }
-
-    // 商談日は手入力。未入力のまま登録された場合だけ当日を補う
-    const deal_date = document.getElementById('f_deal_date').value || todayStr();
-
-    const customer1 = document.getElementById('f_c1').value.trim();
-
-    // 新規登録時の取り違え防止：同じ在庫番号・同じお客様の商談が既にあれば確認する
-    if(!editingId){
-      const dup = deals.find(d =>
-        stockKey(d.stock_no) === stockKey(stock_no) &&
-        String(d.customer1||'').trim() === customer1 && customer1 !== ''
-      );
-      if(dup){
-        const who = normRep(dup.rep) ? '（担当：' + normRep(dup.rep) + '）' : '';
-        if(!confirm('同じ在庫番号・同じお客様の商談が既に登録されています' + who + '。\n'
-                  + 'それでも新しく登録しますか？')) return;
-      }
-    }
-
-    const record = {
-      id: editingId || '',
-      category: document.getElementById('f_category').value,
-      store: document.getElementById('f_store').value,
-      rep: document.getElementById('f_rep').value,
-      stock_no: stock_no,
-      vehicle: document.getElementById('f_vehicle').value.trim(),
-      hot: document.getElementById('f_hot').value,
-      deal_date: deal_date,
-      deadline_note: document.getElementById('f_deadline_note').value.trim(),
-      customer1: customer1,
-      customer2: document.getElementById('f_c2').value.trim(),
-      customer3: document.getElementById('f_c3').value.trim(),
-      updated_at: new Date().toISOString()
-    };
-    saving = true;
-    try{
-      const saved = await apiUpsert('deals', record, editingId ? editingBase : null);
-      saved.store = normStore(saved.store);
-      saved.rep = normRep(saved.rep);
-      if(editingId){
-        const idx = deals.findIndex(d=>String(d.id)===String(editingId));
-        if(idx>=0) deals[idx] = saved; else deals.push(saved);
-      } else {
-        deals.push(saved);
-      }
-      sortDeals();   // 登録直後も在庫番号順に並べ直す
-      setMsg('formMsg', editingId ? '更新しました' : '登録しました', false);
-      resetForm();
-      renderAll();
-      lastSignature = dataSignature();
-    }catch(err){
-      console.error(err);
-      if(err.code === 'conflict'){
-        handleConflict_(err.current, record);
-      }else if(err.code === 'busy'){
-        setMsg('formMsg', '他の人が保存中です。数秒後にもう一度押してください', true);
-      }else{
-        setMsg('formMsg', '保存に失敗しました: ' + err.message, true);
-      }
-    }finally{
-      saving = false;
-    }
-  }
-
-  /**
-   * 別の人が先に同じ商談を更新していた場合の案内。
-   * 相手の内容を消さないよう、読み込み直すか上書きするかを選んでもらう。
-   */
-  function handleConflict_(current, mine){
-    const c = current || {};
-    const lines = [
-      'この商談は別の人が先に更新しています。',
-      '',
-      '【現在サーバーに保存されている内容】',
-      '　HOT度：' + (c.hot || '-') + '　商談日：' + (c.deal_date || '-'),
-      '　営業：' + (c.rep || '未設定') + '　店舗：' + (c.store || '未設定'),
-      '　お客様：' + (c.customer1 || '-'),
-      '　期限：' + (c.deadline_note || '-'),
-      '',
-      'OK  … 最新の内容を読み込み直します（入力内容は破棄されます）',
-      'キャンセル … 入力内容でそのまま上書きします'
-    ].join('\n');
-
-    if(confirm(lines)){
-      // 最新を取り込んでフォームに読み直す
-      syncNow(true).then(()=>{
-        const latest = deals.find(d=>String(d.id)===String(mine.id));
-        if(latest) fillForm(latest);
-        setMsg('formMsg', '最新の内容を読み込みました', true);
-      });
-    }else{
-      // 利用者の明示的な指示として、基準を更新して再保存する
-      editingBase = c.updated_at || '';
-      setMsg('formMsg', 'もう一度「変更を保存する」を押すと上書きされます', true);
-    }
-  }
-
-  async function deleteDeal(id){
-    if(!confirm('この商談を削除しますか？')) return;
-    try{
-      await apiDelete('deals', id);
-      deals = deals.filter(d=>String(d.id)!==String(id));
-      renderAll();
-      lastSignature = dataSignature();
-    }catch(err){ console.error(err); alert('削除に失敗しました: ' + err.message); }
-  }
-
-  // ---------- contracted ----------
-  async function handleContractSubmit(e){
-    e.preventDefault();
-    if(!apiReady){ showApiWarning(); return; }
-    const stock_no = document.getElementById('ct_stock_no').value.trim();
-    if(!stock_no){ setMsg('ctMsg', '在庫番号を入力してください', true); return; }
-
-    // 成約した車両の商談は不要になるので、同じ在庫番号の商談をまとめて削除する
-    const related = deals.filter(d => stockKey(d.stock_no) === stockKey(stock_no));
-    if(related.length){
-      const names = related.slice(0,5)
-        .map(d => '・' + (d.customer1 || '（お客様名なし）') + (normRep(d.rep) ? '（'+normRep(d.rep)+'）' : ''))
-        .join('\n');
-      const more = related.length > 5 ? '\n　ほか ' + (related.length-5) + ' 件' : '';
-      if(!confirm('在庫番号 ' + stock_no + ' の商談 ' + related.length + ' 件を削除します。\n\n'
-                + names + more + '\n\nよろしいですか？')) return;
-    }
-
-    const record = {
-      id: '',
-      week: document.getElementById('ct_week').value,
-      stock_no: stock_no,
-      note: document.getElementById('ct_note').value.trim()
-    };
-
-    saving = true;
-    try{
-      const saved = await apiUpsert('contracted', record);
-      contracted.unshift(saved);
-
-      let removed = 0;
-      if(related.length){
-        const res = await apiBulkDelete('deals', related.map(d=>d.id));
-        removed = res.deleted || 0;
-        const gone = {};
-        related.forEach(d=>{ gone[String(d.id)] = true; });
-        deals = deals.filter(d => !gone[String(d.id)]);
-      }
-
-      setMsg('ctMsg', removed ? ('登録しました（商談 ' + removed + ' 件を削除）') : '登録しました', false);
-      document.getElementById('contractForm').reset();
-      renderAll();
-      lastSignature = dataSignature();
-    }catch(err){
-      console.error(err);
-      setMsg('ctMsg', '保存に失敗しました: ' + err.message, true);
-    }finally{
-      saving = false;
-    }
-  }
-
-  async function deleteContract(id){
-    if(!confirm('この成約車両を削除しますか？')) return;
-    try{
-      await apiDelete('contracted', id);
-      contracted = contracted.filter(c=>String(c.id)!==String(id));
-      renderAll();
-    }catch(err){ console.error(err); alert('削除に失敗しました: ' + err.message); }
-  }
-
-  // ---------- auctions ----------
-  /** カンマ・読点・空白・改行で区切られた在庫番号を配列にする */
-  function parseStockList(text){
-    return String(text||'').split(/[,、，\s\u3000\n\r]+/)
-      .map(v=>v.trim()).filter(v=>v!=='');
-  }
-
-  /** 入札会エントリーから作る商談レコードを組み立てる */
-  function buildAuctionDeals(){
-    const venue = document.getElementById('au_venue').value;
-    const store = document.getElementById('au_store').value;
-    const rep   = document.getElementById('au_rep').value.trim();
-    const note  = document.getElementById('au_note').value.trim();
-    const date  = document.getElementById('au_deal_date').value || todayStr();
-    const stocks = parseStockList(document.getElementById('au_stocks').value);
-
-    // 会場名＋備考をお客様名として使う（例：イースト　開催日11/10　取り消し期限11/6迄）
-    const customer1 = note ? (venue + '　' + note) : venue;
-    // HOT度はフォームで選んだ値をそのまま使う
-    const hot = document.getElementById('au_hot').value;
-
-    return stocks.map(stock_no => ({
-      id: '',
-      category: categoryFromStock(stock_no),
-      store: store,
-      rep: rep,
-      stock_no: stock_no,
-      vehicle: '',
-      hot: hot,
-      deal_date: date,
-      deadline_note: '',
-      customer1: customer1,
-      customer2: '',
-      customer3: ''
-    }));
-  }
-
-  /** 入力内容から、登録される商談の内容を事前に見せる */
-  function renderAuctionPreview(){
-    const el = document.getElementById('auPreview');
-    if(!el) return;
-    const on = document.getElementById('au_bulk').checked;
-    const list = buildAuctionDeals();
-    if(!on){
-      el.innerHTML = '商談一覧への登録は行いません（入札会エントリーのみ登録されます）';
-      return;
-    }
-    if(!list.length){
-      el.innerHTML = '在庫番号を入力すると、登録される商談の内容がここに表示されます';
-      return;
-    }
-    const byCat = {};
-    list.forEach(d=>{ byCat[d.category] = (byCat[d.category]||0)+1; });
-    const cats = Object.keys(byCat).map(c=>c+' '+byCat[c]+'台').join('　');
-    const sample = list.slice(0,3).map(d=>d.stock_no+'（'+d.category+'）').join('、');
-    el.innerHTML = '<b>' + list.length + ' 台</b>を商談一覧に登録します　'
-      + 'HOT度：' + (list[0].hot || '未設定')
-      + '<br>' + escapeHtml(cats)
-      + '<br>お客様名：<b>' + escapeHtml(list[0].customer1) + '</b>'
-      + '<br>例：' + escapeHtml(sample) + (list.length>3 ? ' ほか' : '');
-  }
-
-  async function handleAuctionSubmit(e){
-    e.preventDefault();
-    if(!apiReady){ showApiWarning(); return; }
-    const venue = document.getElementById('au_venue').value;
-    if(!venue){ setMsg('auMsg', '入札会場を選択してください', true); return; }
-
-    const stocks = parseStockList(document.getElementById('au_stocks').value);
-    const bulk = document.getElementById('au_bulk').checked;
-    const dealRecords = bulk ? buildAuctionDeals() : [];
-
-    if(bulk && dealRecords.length){
-      if(!confirm(dealRecords.length + ' 台を商談一覧に登録します。よろしいですか？')) return;
-    }
-
-    const record = {
-      id: '',
-      store: document.getElementById('au_store').value,
-      venue: venue,
-      hot: document.getElementById('au_hot').value,
-      rep: document.getElementById('au_rep').value.trim(),
-      stock_nos: stocks.join(', '),
-      note: document.getElementById('au_note').value.trim()
-    };
-
-    saving = true;
-    try{
-      const saved = await apiUpsert('auctions', record);
-      auctions.unshift(saved);
-
-      let added = 0;
-      if(dealRecords.length){
-        const res = await apiBulkUpsert('deals', dealRecords);
-        (res.items || []).forEach(d=>{
-          d.store = normStore(d.store);
-          d.rep = normRep(d.rep);
-          deals.push(d);
-        });
-        added = res.added || 0;
-        sortDeals();
-      }
-
-      // 初期表示は5件なので、登録した分が隠れて「反映されていない」と見えてしまう。
-      // 追加した件数ぶんは必ず表示されるようにしておく。
-      if(added) visibleCount = Math.max(visibleCount, added + PAGE_SIZE);
-      setMsg('auMsg', added ? ('登録しました（商談 ' + added + ' 件を追加）／一覧の件数が増えているか確認してください') : '登録しました', false);
-      document.getElementById('auctionForm').reset();
-      document.getElementById('au_deal_date').value = todayStr();
-    document.getElementById('f_hot').innerHTML =
-      HOT_OPTIONS.map(o=>`<option value="${o.v}">${o.t}</option>`).join('');
-    document.getElementById('au_hot').innerHTML =
-      HOT_OPTIONS.map(o=>`<option value="${o.v}">${o.t}</option>`).join('');
-    document.getElementById('au_hot').value = 'AA';   // 入札会なので既定はAA
-      document.getElementById('au_bulk').checked = true;
-      renderAll();
-      renderAuctionPreview();
-      lastSignature = dataSignature();
-    }catch(err){
-      console.error(err);
-      setMsg('auMsg', '保存に失敗しました: ' + err.message, true);
-    }finally{
-      saving = false;
-    }
-  }
-
-  async function deleteAuction(id){
-    if(!confirm('この入札会エントリーを削除しますか？')) return;
-    try{
-      await apiDelete('auctions', id);
-      auctions = auctions.filter(a=>String(a.id)!==String(id));
-      renderAll();
-    }catch(err){ console.error(err); alert('削除に失敗しました: ' + err.message); }
-  }
-
-  // ---------- 成約済みのヒット表示 ----------
-  // 成約車両を登録すると同じ在庫番号の商談は削除されるため、
-  // 検索語が成約車両の在庫番号に当たるときは「成約済み」の帯で知らせる。
-  function contractSearchKey(v){ return stockKey(v).replace(/[\s\-ー－_]/g,''); }
-  function findContractHits(q){
-    const key = contractSearchKey(q);
-    if(!key) return [];
-    const exact = contracted.filter(c => contractSearchKey(c.stock_no) === key);
-    if(exact.length) return exact;
-    if(key.length < 3) return [];          // 1〜2文字では部分一致させない（ヒットしすぎるため）
-    return contracted.filter(c => contractSearchKey(c.stock_no).indexOf(key) >= 0);
-  }
-  /** 帯を描画し、ヒットがあれば true を返す */
-  function renderContractHit(elId, q){
-    const el = document.getElementById(elId);
-    if(!el) return false;
-    const hits = findContractHits(q);
-    if(!hits.length){ el.classList.remove('show'); el.innerHTML = ''; return false; }
-    const MAX = 5;
-    el.innerHTML = hits.slice(0, MAX).map(c => `
-      <div class="ch-row">
-        <span class="ch-badge">成約済み</span>
-        <span class="stockno">${escapeHtml(c.stock_no)}</span>
-        ${c.week ? '<span class="week-tag">'+escapeHtml(c.week)+'</span>' : ''}
-        ${c.note ? '<span class="ch-note">'+escapeHtml(c.note)+'</span>' : ''}
-      </div>`).join('')
-      + (hits.length > MAX ? '<div class="ch-more">ほか成約済み ' + (hits.length-MAX) + ' 件</div>' : '');
-    el.classList.add('show');
-    return true;
-  }
-
-  // ---------- quick list ----------
-  function renderQuickList(){
-    const q = document.getElementById('quickSearch').value.trim().toLowerCase();
-    const el = document.getElementById('quickList');
-    const hitC = renderContractHit('contractHitQuick', q);
-    let list = deals.slice(0, 400);
-    if(q){
-      list = list.filter(d => [d.stock_no,d.vehicle,d.store,d.rep,d.customer1,d.customer2,d.customer3].join(' ').toLowerCase().includes(q));
-    }
-    list = list.slice(0, 60);
-    if(list.length===0){
-      el.innerHTML = hitC ? '' : '<div class="empty">見つかりませんでした</div>';
-      return;
-    }
-    el.innerHTML = list.map(d => `
-      <div class="dl-item" data-id="${d.id}">
-        <span style="cursor:pointer;" data-edit-hit="${d.id}">${storeDot(d.store)}${hotLabel(d.hot)} <span class="stockno">${escapeHtml(d.stock_no)}</span> ${escapeHtml(d.vehicle)}</span>
-        <span style="display:flex;align-items:center;gap:10px;">
-          <span class="cust">${escapeHtml((d.customer1||'').slice(0,14))}</span>
-          <button class="link-del" data-qdel="${d.id}">削除</button>
-        </span>
+  return `
+  <section class="card">
+    <div class="hero">
+      <div>
+        <div class="lbl">${ymLabel(ym)}のアシスト粗利</div>
+        <div class="big">${man(m.profit)}<small>万円</small></div>
+        ${progress(m.profit, g.overallProfit)}
+        <div class="prog-txt"><span>目標 ${man(g.overallProfit)}万円</span><span>達成率 ${pct(m.profit / g.overallProfit)}</span></div>
       </div>
-    `).join('');
-    el.querySelectorAll('[data-edit-hit]').forEach(node=>{
-      node.addEventListener('click', ()=>{
-        const deal = deals.find(d=>String(d.id)===String(node.getAttribute('data-edit-hit')));
-        if(deal) fillForm(deal);
-      });
-    });
-    el.querySelectorAll('[data-qdel]').forEach(btn=>{
-      btn.addEventListener('click', (e)=>{ e.stopPropagation(); deleteDeal(btn.getAttribute('data-qdel')); });
-    });
+      <div class="compare">
+        <div><span class="lbl">前年同月比（${man(yoy)}万円）</span>${diff(m.profit, yoy)}</div>
+        <div><span class="lbl">前月比（${man(mom)}万円）</span>${diff(m.profit, mom)}</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="kpis">
+    ${kpi('商談数', m.deals, null, num, `トラック販売 ${num(o.deals1)}／VCのみ ${num(o.deals2)}`)}
+    ${kpi('提案率', m.propRate, g.proposalRate, pct, `目標 ${pct(g.proposalRate)}`)}
+    ${kpi('平均提案項目数', m.itemsPer, g.itemsPerProposal, v => num(v, 2), `目標 ${num(g.itemsPerProposal, 1)}`)}
+    ${kpi('成約率', m.successRate, g.successRate, pct, `目標 ${pct(g.successRate)}　成約 ${num(m.success)}項目`)}
+    ${kpi('平均粗利', m.avgProfit, g.avgProfit, v => man(v) + '万円', `目標 ${man(g.avgProfit)}万円`)}
+  </div>
+
+  ${yoyCard()}
+
+  <section class="card chart">
+    <h2>アシスト粗利の推移（前年同月から）</h2>
+    <div class="legend"><span><i style="background:var(--navy2)"></i>選択中の月</span><span><i style="background:var(--prev)"></i>前年同月</span><span><i style="background:var(--accent)"></i>目標 ${man(g.overallProfit)}万円</span><span>タップするとその月に切り替わります</span></div>
+    ${trendChart()}
+    ${trendList()}
+  </section>
+
+  <section class="card">
+    <h2>メニュー別の成約項目数</h2>
+    <p class="note" style="margin:-6px 0 10px">右端は前年同月との差です。</p>
+    ${menuRows(o.menu, o.menuPrevYear)}
+  </section>`;
+}
+
+function trendRange() {
+  const d = state.data, idx = d.months.indexOf(state.month);
+  return d.months.slice(Math.max(0, idx - 12), idx + 1);
+}
+const manInt = (v) => Math.round(v / 10000).toLocaleString('ja-JP');
+
+function trendChart() {
+  const d = state.data, list = trendRange(), py = shift(state.month, -12);
+  const goal = d.goals.overallProfit;
+  const vals = list.map(ym => d.overall[ym].profit);
+  const max = Math.max(goal, ...vals) * 1.15;
+  const W = 760, H = 280, top = 24, bottom = 48, left = 6;
+  const bw = (W - left * 2) / list.length;
+  const y = (v) => top + (H - top - bottom) * (1 - v / max);
+  const bars = list.map((ym, i) => {
+    const v = vals[i], x = left + i * bw + bw * 0.16, w = bw * 0.68;
+    const sel = ym === state.month, isPy = ym === py;
+    const fill = sel ? 'var(--navy2)' : isPy ? 'var(--prev)' : 'var(--bar)';
+    const mo = Number(ym.slice(5));
+    const showYear = i === 0 || mo === 1;
+    return `<g class="b" data-ym="${ym}" tabindex="0" role="button" aria-label="${ymLabel(ym)} ${man(v)}万円">
+      <rect x="${x}" y="${y(v)}" width="${w}" height="${H - bottom - y(v)}" rx="3" fill="${fill}"/>
+      <text x="${x + w / 2}" y="${y(v) - 6}" text-anchor="middle" font-size="13" fill="${sel || isPy ? 'var(--text)' : 'var(--muted)'}">${manInt(v)}</text>
+      <text x="${x + w / 2}" y="${H - 28}" text-anchor="middle" font-size="13" fill="${sel || isPy ? 'var(--text)' : 'var(--muted)'}">${mo}月</text>
+      ${showYear ? `<text x="${x + w / 2}" y="${H - 10}" text-anchor="middle" font-size="12" fill="var(--muted)">${ym.slice(0, 4)}年</text>` : ''}
+    </g>`;
+  }).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="前年同月からのアシスト粗利（単位：万円）">
+    <line x1="0" x2="${W}" y1="${H - bottom}" y2="${H - bottom}" stroke="var(--line)"/>
+    <line x1="0" x2="${W}" y1="${y(goal)}" y2="${y(goal)}" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 4"/>
+    ${bars}
+  </svg>
+  <p class="note chart-unit" style="margin:6px 0 0">単位：万円</p>`;
+}
+
+// スマホ用：月ごとの横棒
+function trendList() {
+  const d = state.data, list = trendRange(), py = shift(state.month, -12);
+  const goal = d.goals.overallProfit;
+  const max = Math.max(goal, ...list.map(ym => d.overall[ym].profit)) * 1.05;
+  return `<div class="trend-list">${list.map(ym => {
+    const v = d.overall[ym].profit;
+    const cls = ym === state.month ? 'sel' : ym === py ? 'py' : '';
+    return `<button type="button" class="tl-row ${cls}" data-ym="${ym}">
+      <span>${ym.slice(2, 4)}年${Number(ym.slice(5))}月</span>
+      <span class="track"><i style="width:${v / max * 100}%"></i><b style="left:${goal / max * 100}%"></b></span>
+      <span class="n">${manInt(v)}万</span></button>`;
+  }).join('')}</div>`;
+}
+
+// 前年同月との比較表
+function yoyCard() {
+  const d = state.data, ym = state.month, py = shift(ym, -12);
+  const curO = d.overall[ym], prevO = d.overall[py];
+  const cur = metrics(curO), prev = prevO ? metrics(prevO) : null;
+  const prevProfit = prevO ? prevO.profit : curO.profitPrevYear;
+  const rows = [
+    ['アシスト粗利', cur.profit, prevProfit, 'money'],
+    ['商談数', cur.deals, prev && prev.deals, 'int'],
+    ['提案件数', cur.props, prev && prev.props, 'int'],
+    ['提案率', cur.propRate, prev && prev.propRate, 'rate'],
+    ['平均提案項目数', cur.itemsPer, prev && prev.itemsPer, 'dec'],
+    ['成約項目数', cur.success, prev && prev.success, 'int'],
+    ['成約率', cur.successRate, prev && prev.successRate, 'rate'],
+    ['平均粗利', cur.avgProfit, prev && prev.avgProfit, 'money']
+  ];
+  const f = {
+    money: v => man(v) + '万円', int: v => num(v), rate: v => pct(v), dec: v => num(v, 2)
+  };
+  const sign = (v) => v > 0 ? '+' : '';
+  const diffFmt = {
+    money: v => sign(v) + man(v) + '万円',
+    int: v => sign(v) + num(v),
+    rate: v => sign(v) + (Math.round(v * 1000) / 10).toFixed(1) + 'pt',
+    dec: v => sign(v) + num(v, 2)
+  };
+  const body = rows.map(([label, a, b, type]) => {
+    const has = a != null && b != null;
+    const dv = has ? a - b : null;
+    const ratio = has && type !== 'rate' && b ? pct(a / b) : '—';
+    const cls = dv > 0 ? 'up' : dv < 0 ? 'down' : '';
+    return `<tr><td>${label}</td><td>${a == null ? '—' : f[type](a)}</td><td>${b == null ? '—' : f[type](b)}</td>
+      <td class="${cls}">${has ? diffFmt[type](dv) : '—'}</td><td class="${cls}">${ratio}</td></tr>`;
+  }).join('');
+  return `<section class="card">
+    <h2>前年同月との比較</h2>
+    <table class="yoy">
+      <thead><tr><th></th><th>${ymShort(ym)}</th><th>${ymShort(py)}</th><th>差</th><th>前年比</th></tr></thead>
+      <tbody>${body}</tbody>
+    </table>
+    <p class="note" style="margin:8px 0 0">前年比は当月÷前年同月です。率の項目は差をポイント（pt）で表示しています。${prevO ? '' : '前年同月の月別集計が無いため、粗利以外は比較できません。'}</p>
+  </section>`;
+}
+
+function menuRows(menu, prevMenu) {
+  menu = menu || {};
+  const known = state.data.menus || [];
+  const extra = [...Object.keys(menu), ...Object.keys(prevMenu || {})].filter(n => !known.includes(n));
+  const names = [...new Set([...known, ...extra])].filter(n => (menu[n] || 0) > 0 || (prevMenu && prevMenu[n] > 0));
+  if (!names.length) return '<p class="note">この月の成約はまだありません。</p>';
+  names.sort((a, b) => (menu[b] || 0) - (menu[a] || 0));
+  const total = names.reduce((s, n) => s + (menu[n] || 0), 0) || 1;
+  const max = Math.max(...names.map(n => menu[n] || 0)) || 1;
+  return names.map(n => {
+    const c = menu[n] || 0;
+    const dv = prevMenu ? c - (prevMenu[n] || 0) : null;
+    return `<div class="menu-row"><span>${esc(n)}</span><span class="track"><i style="width:${c / max * 100}%"></i></span>
+      <span class="n">${c}件 <span class="note">${Math.round(c / total * 100)}%</span></span>
+      <span class="d ${dv > 0 ? 'up' : dv < 0 ? 'down' : ''}">${dv == null ? '—' : (dv > 0 ? '+' : '') + dv}</span></div>`;
+  }).join('');
+}
+
+/* ---------- 成約メニュー（個人の値を店舗に集計） ---------- */
+function personOf(ym, name) { return (state.data.people[ym] || []).find(x => x.name === name); }
+function storeMenu(ym, store) {
+  const out = {};
+  (state.data.people[ym] || []).filter(p => p.store === store).forEach(p => {
+    Object.keys(p.menu || {}).forEach(n => { out[n] = (out[n] || 0) + (Number(p.menu[n]) || 0); });
+  });
+  return out;
+}
+function menuChips(menu, cls) {
+  const names = Object.keys(menu || {}).filter(n => menu[n] > 0).sort((a, b) => menu[b] - menu[a]);
+  return names.length ? `<div class="chips ${cls || ''}">${names.map(n => `<span>${esc(n)} ${menu[n]}</span>`).join('')}</div>` : '';
+}
+function menuCard(menu, prevMenu) {
+  return `<section class="card" style="margin-top:16px"><h2>メニュー別の成約項目数</h2>
+    <p class="note" style="margin:-6px 0 10px">右端は前年同月との差です。</p>
+    ${menuRows(menu, prevMenu)}</section>`;
+}
+
+/* ---------- 達成順位 ---------- */
+const RANK_ITEMS = [
+  ['商談件数', 'deals', num], ['提案件数', 'props', num], ['提案率', 'propRate', pct], ['提案項目数', 'items', num],
+  ['成約数', 'success', num], ['成約率', 'successRate', pct], ['買取提案数', 'buy', num]
+];
+// 目標が設定されている単位だけを達成率の高い順に並べる（同率は同順位）
+function rankList(units, k) {
+  const list = units.filter(u => u.t && u.t[k] > 0 && u.m[k] != null)
+    .map(u => Object.assign({}, u, { r: u.m[k] / u.t[k] }))
+    .sort((a, b) => b.r - a.r);
+  let prev = null, no = 0;
+  list.forEach((u, i) => { if (prev === null || u.r !== prev) no = i + 1; u.no = no; prev = u.r; });
+  return { list, none: units.length - list.length };
+}
+function rankRows(units, k, fmt, main) {
+  const { list, none } = rankList(units, k);
+  if (!list.length) return '<p class="rk-none">目標が設定されていません</p>';
+  return list.map(u => `<div class="rk-row ${u.no <= 3 ? 'top' + u.no : ''} ${u.type ? 'tap' : ''}" ${u.type ? tap(u.type, u.name) : ''}>
+      <span class="rk-no">${u.no}</span>
+      <span class="rk-nm">${esc(u.name)}${u.chip ? `<span class="chip">${esc(u.chip)}</span>` : ''}</span>
+      ${main ? `<span class="rk-bar">${progress(u.m[k], u.t[k])}<span class="rk-val">${fmt(u.m[k])}／${fmt(u.t[k])}</span></span>` : ''}
+      <span class="rk-rate ${u.r >= 1 ? 'ok' : 'ng'}">${pct(u.r)}${main ? '' : `<br><span class="rk-val">${fmt(u.m[k])}／${fmt(u.t[k])}</span>`}</span>
+    </div>`).join('') + (none ? `<p class="rk-none">目標なし ${none}件は順位の対象外</p>` : '');
+}
+function rankingSection(title, units) {
+  return `<section class="rp">
+    <div class="rp-title"><h2>${title}</h2></div>
+    <div style="padding:12px 16px">
+      <p class="note rk-intro">達成率（実績÷目標）の高い順です。粗利を先頭に、各項目の順位を並べています。</p>
+      <div class="rk-box rk-main"><h3>粗利 達成率<small>実績／目標（万円）</small></h3>${rankRows(units, 'profit', man, true)}</div>
+      <div class="rk-grid">${RANK_ITEMS.map(([l, k, f]) => `<div class="rk-box"><h3>${l}<small>達成率</small></h3>${rankRows(units, k, f, false)}</div>`).join('')}</div>
+    </div>
+  </section>`;
+}
+
+/* ---------- 店舗別 ---------- */
+function renderStores() {
+  const list = state.data.stores[state.month] || [];
+  if (!list.length) return emptyMonth();
+  return `<p class="note" style="margin:0 0 12px">目標は所属メンバーの個人目標の合計です。数値が赤いものは目標未達です。タイルを押すと店舗の個別成績が開きます。</p>
+  <div class="grid">${list.map(s => {
+    const m = metrics(s), t = targetMetrics(s.target);
+    return `<article class="unit tap" ${tap('store', s.store)}>
+      <div class="unit-head"><h3>${esc(s.store)}<span class="chip">${s.members}名</span></h3>
+        ${t ? `<span class="score">達成率 <b>${pct(m.profit / t.profit)}</b></span>` : ''}</div>
+      <div class="money"><span class="v">${man(m.profit)}万円</span>${t ? `<span class="t">目標 ${man(t.profit)}万円</span>` : '<span class="t">目標未設定</span>'}</div>
+      ${t ? progress(m.profit, t.profit) : '<div style="height:12px"></div>'}
+      <div class="cells">
+        ${cell('商談件数', m.deals, t && t.deals, num)}
+        ${cell('提案件数', m.props, t && t.props, num)}
+        ${cell('提案率', m.propRate, t && t.propRate, pct)}
+        ${cell('提案項目数', m.items, t && t.items, num)}
+        ${cell('成約項目数', m.success, t && t.success, num)}
+        ${cell('成約率', m.successRate, t && t.successRate, pct)}
+      </div>
+      ${menuChips(s.menu && Object.keys(s.menu).length ? s.menu : storeMenu(state.month, s.store), 'st-menu')}
+      <button type="button" class="link" data-store="${esc(s.store)}">メンバーを見る</button>
+    </article>`;
+  }).join('')}</div>`;
+}
+
+/* ---------- 個人 ---------- */
+function renderPeople() {
+  const all = visiblePeople(state.month);
+  if (!all.length) return emptyMonth();
+  const stores = [...new Set(all.map(p => p.store))];
+  let list = all.filter(p => !state.store || p.store === state.store).map(p => {
+    const m = metrics(p), t = targetMetrics(p.target);
+    return { p, m, t, sc: score(m, t), rate: t && t.profit ? m.profit / t.profit : -1 };
+  });
+  if (state.sort === 'profit') list.sort((a, b) => b.m.profit - a.m.profit);
+  if (state.sort === 'rate') list.sort((a, b) => b.rate - a.rate);
+  if (state.sort === 'score') list.sort((a, b) => (b.sc ?? -1) - (a.sc ?? -1));
+
+  return `<div class="filters">
+    <label>店舗 <select id="storeSel"><option value="">すべて</option>${stores.map(s => `<option ${s === state.store ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select></label>
+    <label>並び順 <select id="sortSel">
+      ${[['store','店舗順'],['profit','粗利の多い順'],['rate','粗利達成率の高い順'],['score','スコアの高い順']].map(([v, l]) => `<option value="${v}" ${v === state.sort ? 'selected' : ''}>${l}</option>`).join('')}
+    </select></label>
+  </div>
+  <p class="note" style="margin:-4px 0 12px">スコアは目標を上回った項目に加点した15点満点の目安です（粗利4・商談3・提案件数2・提案率1・提案項目数1・成約項目数2・成約率2）。タイルを押すと個別成績が開きます。</p>
+  ${list.length ? '' : '<p class="msg">該当する担当者がいません。</p>'}
+  <div class="grid">${list.map(({p, m, t, sc}) => {
+    const menus = Object.keys(p.menu).sort((a, b) => p.menu[b] - p.menu[a]);
+    const open = state.open[p.name];
+    return `<article class="unit tap" ${tap('person', p.name)}>
+      <div class="unit-head"><h3>${esc(p.name)}<span class="chip">${esc(p.store)}</span></h3>
+        ${sc == null ? '<span class="score">目標未設定</span>' : `<span class="score">スコア <b>${sc}</b>／15</span>`}</div>
+      <div class="money"><span class="v">${man(m.profit)}万円</span>${t ? `<span class="t">目標 ${man(t.profit)}万円（${pct(m.profit / t.profit)}）</span>` : ''}</div>
+      ${t ? progress(m.profit, t.profit) : '<div style="height:12px"></div>'}
+      <div class="cells">
+        ${cell('商談件数', m.deals, t && t.deals, num)}
+        ${cell('提案件数', m.props, t && t.props, num)}
+        ${cell('提案率', m.propRate, t && t.propRate, pct)}
+        ${cell('提案項目数', m.items, t && t.items, num)}
+        ${cell('成約項目数', m.success, t && t.success, num)}
+        ${cell('成約率', m.successRate, t && t.successRate, pct)}
+        ${cell('買取提案数', m.buy, t && t.buy, num)}
+      </div>
+      ${menus.length ? `<div class="chips">${menus.map(n => `<span>${esc(n)} ${p.menu[n]}</span>`).join('')}</div>` : ''}
+      <button type="button" class="link" data-person="${esc(p.name)}" aria-expanded="${!!open}">${open ? '推移を閉じる' : '直近6か月の推移を見る'}</button>
+      ${open ? historyTable(p.name) : ''}
+    </article>`;
+  }).join('')}</div>`;
+}
+
+function historyTable(name) {
+  const d = state.data, idx = d.months.indexOf(state.month);
+  const rows = d.months.slice(Math.max(0, idx - 5), idx + 1).reverse().map(ym => {
+    const p = (d.people[ym] || []).find(x => x.name === name);
+    if (!p) return `<tr><td>${ymLabel(ym)}</td><td colspan="4">データなし</td></tr>`;
+    const m = metrics(p);
+    return `<tr><td>${ymLabel(ym)}</td><td>${man(m.profit)}万</td><td>${num(m.deals)}</td><td>${pct(m.propRate)}</td><td>${pct(m.successRate)}</td></tr>`;
+  }).join('');
+  return `<table class="hist"><thead><tr><th>月</th><th>粗利</th><th>商談</th><th>提案率</th><th>成約率</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+/* ---------- 成績表 ---------- */
+const RP_COLS = [['商談件数', 'deals'], ['提案件数', 'props'], ['提案項目数', 'items'], ['成約数', 'success'], ['買取提案数', 'buy']];
+
+// 目標が設定され、その月に活動がある担当者だけを成績表の対象にする
+const hasInput = p => p.deals1 + p.deals2 + p.props1 + p.items1 + p.items2 + p.success + p.buy > 0 || p.profit !== 0;
+// 個人タイルに出す担当者：目標があり、入力数値もある人。目標が1件も無い月は入力がある人をすべて出す
+function visiblePeople(ym) {
+  const list = (state.data.people[ym] || []).filter(hasInput);
+  return list.some(p => p.target) ? list.filter(p => p.target) : list;
+}
+function reportPeople(ym) {
+  return (state.data.people[ym] || []).filter(p => p.target &&
+    (p.deals1 + p.deals2 + p.props1 + p.items1 + p.items2 + p.success + p.buy > 0 || p.profit !== 0));
+}
+function aggregate(list) {
+  const s = { deals1: 0, props1: 0, items1: 0, deals2: 0, items2: 0, success: 0, profit: 0, buy: 0 };
+  const t = { profit: 0, deals: 0, props: 0, items: 0, success: 0, buy: 0 };
+  list.forEach(p => {
+    Object.keys(s).forEach(k => s[k] += p[k] || 0);
+    Object.keys(t).forEach(k => t[k] += p.target[k] || 0);
+  });
+  return { m: metrics(s), t };
+}
+function reportHead(first) {
+  return `<div class="rp-head"><span>${first}</span><span>粗利（実績／目標）</span>${RP_COLS.map(([l]) => `<span>${l}</span>`).join('')}</div>`;
+}
+function reportRow(title, chip, m, t, comment, extra, type) {
+  return `<article class="rp-row ${extra || ''} ${type ? 'tap' : ''}" ${type ? tap(type, title) : ''}>
+    <div class="rp-name"><b>${esc(title)}</b>${chip ? `<span class="chip">${esc(chip)}</span>` : ''}</div>
+    <div class="rp-cell rp-profit ${status(m.profit, t.profit)}"><span class="k">粗利</span><span class="v">${man(m.profit)}<small>／${man(t.profit)}万円</small></span><span class="r">達成率 ${t.profit ? pct(m.profit / t.profit) : '—'}</span></div>
+    ${RP_COLS.map(([l, k]) => `<div class="rp-cell ${status(m[k], t[k])}"><span class="k">${l}</span><span class="v">${num(m[k])}<small>／${num(t[k])}</small></span></div>`).join('')}
+    <div class="rp-fb">${comment ? esc(comment) : '<span class="note">フィードバックはまだありません</span>'}</div>
+  </article>`;
+}
+
+function renderReport() {
+  const ym = state.month;
+  const list = reportPeople(ym);
+  if (!list.length) {
+    return `<div class="msg"><b>${ymLabel(ym)}の成績表はありません</b>目標設定シートにこの月の目標が登録されると表示されます。</div>`;
   }
+  const fb = (state.data.feedback || {})[ym] || { overall: '', stores: {}, people: {} };
+  const stores = [...new Set(list.map(p => p.store))];
+  const storeRows = stores.map(st => {
+    const members = list.filter(p => p.store === st);
+    const { m, t } = aggregate(members);
+    return reportRow(st, members.length + '名', m, t, fb.stores[st], '', 'store');
+  }).join('');
+  const all = aggregate(list);
+  const ppl = list.filter(p => !state.rpStore || p.store === state.rpStore);
 
-  function renderSidebarLists(){
-    const sortedC = contracted.slice().sort((a,b)=> String(a.week).localeCompare(String(b.week)));
-    document.getElementById('contractList').innerHTML = (sortedC.length===0)
-      ? '<div class="empty">登録された成約車両がありません</div>'
-      : sortedC.map(c=>`
-        <div class="small-list-item">
-          <span><span class="week-tag">${escapeHtml(c.week)}</span> <span class="stockno">${escapeHtml(c.stock_no)}</span> ${escapeHtml(c.note)}</span>
-          <button class="link-del" data-ctdel="${c.id}">削除</button>
-        </div>`).join('');
+  return `<p class="note" style="margin:0 0 12px">${ymLabel(ym)}の成績です。各項目は「実績／目標」で、緑は目標達成、赤は未達です。成績表の対象は、目標が設定されていてこの月に活動があった担当者です。行を押すと個別成績が開きます。</p>
+  <section class="rp">
+    <div class="rp-title"><h2>店舗別成績表</h2></div>
+    ${reportHead('店舗')}
+    ${storeRows}
+    ${reportRow('全体', list.length + '名', all.m, all.t, fb.overall, 'total')}
+  </section>
+  <section class="rp">
+    <div class="rp-title"><h2>個人別成績表</h2>
+      <select id="rpStoreSel" aria-label="店舗で絞り込む"><option value="">すべての店舗</option>${stores.map(s => `<option ${s === state.rpStore ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select>
+    </div>
+    ${reportHead('担当者')}
+    ${ppl.map(p => reportRow(p.name, p.store, metrics(p), p.target, fb.people[p.name], '', 'person')).join('')}
+  </section>
+  ${rankingSection('店舗別 達成順位', stores.map(st => {
+    const members = list.filter(p => p.store === st);
+    const a = aggregate(members);
+    return { name: st, chip: members.length + '名', m: a.m, t: targetMetrics(a.t), type: 'store' };
+  }))}
+  ${rankingSection('個人別 達成順位', list.map(p => ({ name: p.name, chip: p.store, m: metrics(p), t: targetMetrics(p.target), type: 'person' })))}`;
+}
 
-    document.getElementById('auctionList').innerHTML = (auctions.length===0)
-      ? '<div class="empty">登録された入札会エントリーがありません</div>'
-      : auctions.map(a=>`
-        <div class="small-list-item" style="align-items:flex-start;">
-          <span>
-            <b>${escapeHtml(a.venue)}</b> ${storeBadge(a.store)} ${a.rep? '<span class="rep-tag">'+escapeHtml(a.rep)+'</span>' : ''} ${a.hot? hotLabel(a.hot) : ''}
-            <span class="cust">（${parseStockList(a.stock_nos).length}台）</span><br>
-            <span class="cust">${escapeHtml(a.stock_nos)}</span>
-            ${a.note? '<br><span class="cust">'+escapeHtml(a.note)+'</span>' : ''}
-          </span>
-          <button class="link-del" data-audel="${a.id}">削除</button>
-        </div>`).join('');
+/* ---------- 個別成績ページ ---------- */
+const tap = (type, key) => `data-open="${type}" data-key="${esc(key)}" tabindex="0" role="button" aria-label="${esc(key)}の個別成績を開く"`;
+const link = (type, key) => `<button type="button" class="nm" data-open="${type}" data-key="${esc(key)}">${esc(key)}</button>`;
+const AXES = [
+  ['粗利', 'profit', v => man(v) + '万'], ['商談件数', 'deals', num], ['提案件数', 'props', num],
+  ['提案率', 'propRate', pct], ['提案項目数', 'items', num], ['成約数', 'success', num],
+  ['成約率', 'successRate', pct], ['買取提案数', 'buy', num]
+];
 
-    document.querySelectorAll('[data-ctdel]').forEach(btn=>{
-      btn.addEventListener('click', ()=> deleteContract(btn.getAttribute('data-ctdel')));
-    });
-    document.querySelectorAll('[data-audel]').forEach(btn=>{
-      btn.addEventListener('click', ()=> deleteAuction(btn.getAttribute('data-audel')));
-    });
+function openDetail(type, key) {
+  state.detail = { type, key };
+  window.history.pushState({ d: state.detail }, '');
+  render();
+  window.scrollTo({ top: 0 });
+}
+function closeDetail() {
+  if (window.history.state && window.history.state.d) window.history.back();
+  else { state.detail = null; render(); }
+}
+
+function detailData() {
+  const { type, key } = state.detail, ym = state.month;
+  const fb = (state.data.feedback || {})[ym] || { overall: '', stores: {}, people: {} };
+  if (type === 'person') {
+    const p = (state.data.people[ym] || []).find(x => x.name === key);
+    if (!p) return null;
+    return { title: p.name, chip: p.store, store: p.store, m: metrics(p), t: targetMetrics(p.target), comment: fb.people[key] };
   }
+  const all = visiblePeople(ym).filter(p => p.store === key);
+  if (!all.length) return null;
+  const scored = reportPeople(ym).filter(p => p.store === key);
+  const base = scored.length ? scored : all;
+  let m, t = null;
+  if (scored.length) { const a = aggregate(scored); m = a.m; t = targetMetrics(a.t); }
+  else m = metrics(base.reduce((s, p) => { ['deals1','props1','items1','deals2','items2','success','profit','buy'].forEach(k => s[k] += p[k] || 0); return s; },
+    { deals1: 0, props1: 0, items1: 0, deals2: 0, items2: 0, success: 0, profit: 0, buy: 0 }));
+  return { title: key, chip: base.length + '名', m, t, comment: fb.stores[key], members: all };
+}
 
-  // ---------- 成約車両（週タブ） ----------
-  const WEEKS = ['1週目','2週目','3週目','4週目','5週目'];
-  let activeWeek = '';
+function radar(m, t) {
+  const axes = AXES.filter(([, k]) => t && t[k] > 0 && m[k] != null);
+  if (axes.length < 3) return '<p class="note">目標が設定されている項目が少ないため、レーダーチャートを表示できません。</p>';
+  const sm = window.innerWidth <= 640;  // スマホは縮小表示されるので文字を大きめに
+  const S = 2, W = 560, H = sm ? 500 : 470, cx = W / 2, cy = sm ? 252 : 238, R = sm ? 140 : 165, n = axes.length;
+  const fs1 = sm ? 24 : 14, fs2 = sm ? 22 : 13, lh = sm ? 26 : 17;
+  const ang = i => -Math.PI / 2 + i * 2 * Math.PI / n;
+  const pt = (i, f) => [cx + Math.cos(ang(i)) * R * f, cy + Math.sin(ang(i)) * R * f];
+  const poly = f => axes.map((_, i) => pt(i, f).map(v => v.toFixed(1)).join(',')).join(' ');
+  const rings = [0.5, 1, 1.5, 2].map(r => `<polygon points="${poly(r / S)}" fill="none" stroke="${r === 1 ? 'var(--accent)' : 'var(--line)'}" stroke-width="${r === 1 ? 2.5 : 1}" ${r === 1 ? 'stroke-dasharray="7 5"' : ''}/>`).join('');
+  const spokes = axes.map((_, i) => { const [x, y] = pt(i, 1); return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--line)"/>`; }).join('');
+  const ratios = axes.map(([, k]) => m[k] / t[k]);
+  const actual = axes.map((_, i) => pt(i, Math.min(ratios[i], S) / S).map(v => v.toFixed(1)).join(',')).join(' ');
+  const dots = ratios.map((r, i) => { const [x, y] = pt(i, Math.min(r, S) / S); return `<circle cx="${x}" cy="${y}" r="${sm ? 7 : 5}" fill="${r >= 1 ? 'var(--ok)' : 'var(--ng)'}" stroke="#fff" stroke-width="2"/>`; }).join('');
+  const labels = axes.map(([l], i) => {
+    const [x, y] = pt(i, sm ? 1.17 : 1.15), c = Math.cos(ang(i)), sn = Math.sin(ang(i));
+    const anchor = c > 0.3 ? 'start' : c < -0.3 ? 'end' : 'middle';
+    const y0 = sn < -0.9 ? y - lh + 2 : sn > 0.9 ? y + fs1 * 0.6 : y - 4;
+    const r = ratios[i];
+    return `<text x="${x}" y="${y0}" text-anchor="${anchor}" font-size="${fs1}" fill="var(--text)">${l}</text>
+      <text x="${x}" y="${y0 + lh}" text-anchor="${anchor}" font-size="${fs2}" fill="${r >= 1 ? 'var(--ok)' : 'var(--ng)'}">${pct(r)}${r > S ? (sm ? '↑' : '（枠外）') : ''}</text>`;
+  }).join('');
+  const ringLbl = [1, 2].map(r => `<text x="${cx + 5}" y="${cy - R * r / S - 4}" font-size="${sm ? 18 : 11}" fill="${r === 1 ? 'var(--accent)' : 'var(--muted)'}">${r * 100}%</text>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="目標に対する達成率のレーダーチャート。${axes.map(([l], i) => l + ' ' + pct(ratios[i])).join('、')}">
+    ${rings}${spokes}
+    <polygon points="${actual}" fill="rgba(45,91,140,.18)" stroke="var(--navy2)" stroke-width="2.5" stroke-linejoin="round"/>
+    ${dots}${ringLbl}${labels}
+  </svg>
+  <div class="legend" style="justify-content:center;margin:6px 0 0"><span><i style="background:var(--accent)"></i>目標（100%）</span><span><i style="background:var(--navy2)"></i>実績</span><span>外枠は200%</span></div>`;
+}
 
-  function renderContractTabs(){
-    const el = document.getElementById('contractTabs');
-    const counts = {};
-    WEEKS.forEach(w=>counts[w]=0);
-    contracted.forEach(c=>{ if(counts[c.week]!==undefined) counts[c.week]++; });
-    const tabs = [{label:'すべて', value:'', count: contracted.length}]
-      .concat(WEEKS.map(w=>({label:w, value:w, count:counts[w]})));
-    el.innerHTML = tabs.map(t => `
-      <button class="cat-tab-btn ${t.value===activeWeek?'active':''}" data-week="${escapeHtml(t.value)}">
-        ${escapeHtml(t.label)}<span class="cnt">${t.count}</span>
-      </button>`).join('');
-    el.querySelectorAll('[data-week]').forEach(btn=>{
-      btn.addEventListener('click', ()=>{
-        activeWeek = btn.getAttribute('data-week');
-        renderContractTabs(); renderContractTable();
-      });
-    });
+function gapList(m, t) {
+  if (!t) return '<p class="note">この月は目標が設定されていません。</p>';
+  const rows = AXES.map(([l, k, f]) => {
+    if (!(t[k] > 0)) return `<div class="gap-row"><span>${l}</span><span class="note">目標なし</span><span class="val">${f(m[k])}</span><span class="pc">—</span></div>`;
+    const d = m[k] / t[k] - 1, w = Math.min(Math.abs(d), 1) * 50, cls = d >= 0 ? 'ok' : 'ng';
+    return { d, l, html: `<div class="gap-row"><span>${l}</span>
+      <span class="gap-track" role="img" aria-label="${l} 目標比 ${d >= 0 ? '+' : ''}${Math.round(d * 100)}%"><i class="${cls}" style="left:${d >= 0 ? 50 : 50 - w}%;width:${w}%"></i></span>
+      <span class="val">${f(m[k])}／${f(t[k])}</span><span class="pc ${d >= 0 ? 'up' : 'down'}">${d >= 0 ? '+' : ''}${Math.round(d * 100)}%</span></div>` };
+  });
+  const scored = rows.filter(r => typeof r === 'object');
+  const okN = scored.filter(r => r.d >= 0).length;
+  const worst = scored.slice().sort((a, b) => a.d - b.d)[0];
+  return `<div class="gap-sum">
+      <div><span class="lbl">目標を達成した項目</span><strong>${okN}／${scored.length}</strong></div>
+      <div><span class="lbl">最も乖離が大きい項目</span><strong class="${worst && worst.d < 0 ? 'down' : ''}">${worst && worst.d < 0 ? worst.l + '（' + Math.round(worst.d * 100) + '%）' : 'なし'}</strong></div>
+    </div>
+    <div class="gap-scale"><span></span><span><span>−100%</span><span>目標</span><span>+100%</span></span><span></span><span></span></div>
+    ${rows.map(r => typeof r === 'object' ? r.html : r).join('')}`;
+}
+
+function detailMenu() {
+  const { type, key } = state.detail, ym = state.month, py = shift(ym, -12);
+  if (type === 'person') {
+    const p = personOf(ym, key), pp = personOf(py, key);
+    return menuCard(p ? p.menu : {}, pp ? pp.menu : null);
   }
+  const hasPrev = (state.data.people[py] || []).some(p => p.store === key);
+  return menuCard(storeMenu(ym, key), hasPrev ? storeMenu(py, key) : null);
+}
 
-  function renderContractTable(){
-    let list = contracted.slice();
-    if(activeWeek) list = list.filter(c=>c.week===activeWeek);
-    list.sort((a,b)=> String(a.week).localeCompare(String(b.week)));
-    const body = document.getElementById('dashContractBody');
-    document.getElementById('dashContractEmpty').style.display = list.length? 'none':'block';
-    body.innerHTML = list.map(c=>`
-      <tr>
-        <td><span class="week-tag">${escapeHtml(c.week)}</span></td>
-        <td class="stockno">${escapeHtml(c.stock_no)}</td>
-        <td class="cust">${escapeHtml(c.note)}</td>
-        <td class="row-actions"><button data-dctdel="${c.id}">削除</button></td>
-      </tr>`).join('');
-    body.querySelectorAll('[data-dctdel]').forEach(btn=>{
-      btn.addEventListener('click', ()=> deleteContract(btn.getAttribute('data-dctdel')));
-    });
+function renderDetail() {
+  const d = detailData(), back = '<button type="button" class="dt-back" data-back>‹ 一覧に戻る</button>';
+  if (!d) return `${back}<div class="msg"><b>${ymLabel(state.month)}の${esc(state.detail.key)}のデータはありません</b>月を切り替えてください。</div>`;
+  const { m, t } = d;
+  const sc = state.detail.type === 'person' ? score(m, t) : null;
+  return `${back}
+  <section class="card">
+    <div class="dt-head">
+      <div><div class="lbl">${ymLabel(state.month)}の${state.detail.type === 'person' ? '個人' : '店舗'}成績</div>
+        <h2>${esc(d.title)}<span class="chip">${esc(d.chip)}</span></h2>
+        ${sc != null ? `<span class="score">スコア <b>${sc}</b>／15</span>` : ''}</div>
+      <div class="dt-money"><div class="lbl">アシスト粗利</div>
+        <div class="v">${man(m.profit)}<small>${t ? '／' + man(t.profit) + '万円' : '万円'}</small></div>
+        ${t ? `<div class="r ${m.profit >= t.profit ? 'up' : 'down'}">達成率 ${pct(m.profit / t.profit)}</div>` : ''}</div>
+    </div>
+  </section>
+  <div class="dt-grid">
+    <section class="card radar"><h2>目標に対する達成率</h2>${radar(m, t)}</section>
+    <section class="card"><h2>KPIとの乖離</h2>${gapList(m, t)}</section>
+  </div>
+  ${detailMenu()}
+  <section class="card fb-card" style="margin-top:16px"><h2>フィードバック</h2>
+    ${d.comment ? `<p>${esc(d.comment)}</p>` : '<p class="note">この月のフィードバックはまだありません。</p>'}</section>
+  ${d.members ? `<section class="card"><h2>メンバー</h2>${d.members.map(p => {
+      const pm = metrics(p);
+      return `<button type="button" class="mem" data-open="person" data-key="${esc(p.name)}"><span>${esc(p.name)}</span>
+        <span class="n">${man(pm.profit)}万円</span><span class="n ${p.target ? (pm.profit >= p.target.profit ? 'up' : 'down') : ''}">${p.target && p.target.profit ? pct(pm.profit / p.target.profit) : '—'}</span></button>`;
+    }).join('')}</section>` : ''}`;
+}
+
+function emptyMonth() {
+  return `<div class="msg"><b>${ymLabel(state.month)}のデータはまだありません</b>月別集計シートに入力されると表示されます。</div>`;
+}
+
+/* ---------- 画面制御 ---------- */
+function render() {
+  const d = state.data;
+  $('#monthSel').value = state.month;
+  const i = d.months.indexOf(state.month);
+  $('#prev').disabled = i <= 0;
+  $('#next').disabled = i >= d.months.length - 1;
+  document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === state.tab)));
+  const views = { overall: renderOverall, stores: renderStores, people: renderPeople, report: renderReport };
+  $('#view').innerHTML = state.detail ? renderDetail() : views[state.tab]();
+}
+
+function setMonth(ym) {
+  if (!state.data.months.includes(ym)) return;
+  state.month = ym;
+  render();
+}
+
+function bind() {
+  let wasSm = window.innerWidth <= 640;
+  window.addEventListener('resize', () => { const sm = window.innerWidth <= 640; if (sm !== wasSm) { wasSm = sm; if (state.detail) render(); } });
+  window.addEventListener('popstate', e => { state.detail = (e.state && e.state.d) || null; render(); });
+  $('#monthSel').addEventListener('change', e => setMonth(e.target.value));
+  $('#prev').addEventListener('click', () => setMonth(shift(state.month, -1)));
+  $('#next').addEventListener('click', () => setMonth(shift(state.month, 1)));
+  document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+    state.tab = b.dataset.tab; state.detail = null; render(); window.scrollTo({top: 0});
+  }));
+  $('#view').addEventListener('click', e => {
+    if (e.target.closest('[data-back]')) return closeDetail();
+    const bar = e.target.closest('.b, .tl-row');
+    if (bar) return setMonth(bar.dataset.ym);
+    // タイル内のボタンはタイルより先に判定する
+    const st = e.target.closest('[data-store]');
+    if (st) { state.store = st.dataset.store; state.tab = 'people'; render(); window.scrollTo({top: 0}); return; }
+    const pe = e.target.closest('[data-person]');
+    if (pe) { state.open[pe.dataset.person] = !state.open[pe.dataset.person]; render(); return; }
+    if (e.target.closest('.hist')) return;
+    const op = e.target.closest('[data-open]');
+    if (op) return openDetail(op.dataset.open, op.dataset.key);
+  });
+  $('#view').addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const bar = e.target.closest('.b');
+    if (bar) { e.preventDefault(); return setMonth(bar.dataset.ym); }
+    if (e.target.matches('[data-open][tabindex]')) { e.preventDefault(); openDetail(e.target.dataset.open, e.target.dataset.key); }
+  });
+  $('#view').addEventListener('change', e => {
+    if (e.target.id === 'storeSel') { state.store = e.target.value; render(); }
+    if (e.target.id === 'sortSel') { state.sort = e.target.value; render(); }
+    if (e.target.id === 'rpStoreSel') { state.rpStore = e.target.value; render(); }
+  });
+}
+
+async function load() {
+  try {
+    const res = await fetch(GAS_API_URL);
+    const body = await res.json();
+    if (!body.ok) throw new Error(body.error || '集計に失敗しました');
+    start(body.data);
+  } catch (err) {
+    $('#view').innerHTML = `<div class="msg"><b>データを読み込めませんでした</b>
+      ${esc(err.message)}<br>GAS_API_URL が正しいか、GASのデプロイで「アクセスできるユーザー」が「全員」になっているか確認してください。</div>`;
   }
+}
 
-  // ---------- 入札会（店舗タブ） ----------
-  let activeVenue = '';   // 入札会場での絞り込み
-
-  function normVenue(v){
-    const s = String(v===undefined||v===null ? '' : v).trim();
-    return VENUES.indexOf(s) >= 0 ? s : '';
+function start(data) {
+  state.data = data;
+  if (!data.months.length) {
+    $('#view').innerHTML = '<div class="msg"><b>表示できる月がありません</b>月別集計シートにデータを入力してください。</div>';
+    return;
   }
+  $('#monthSel').innerHTML = data.months.slice().reverse().map(ym => `<option value="${ym}">${ymLabel(ym)}</option>`).join('');
+  state.month = data.months[data.months.length - 1];
+  $('#updated').textContent = '集計日時 ' + data.updatedAt;
+  bind();
+  render();
+}
 
-  function renderAuctionTabs(){
-    const el = document.getElementById('auctionTabs');
-    const counts = {};
-    VENUES.forEach(v=>counts[v]=0);
-    let other = 0;
-    auctions.forEach(a=>{ const v=normVenue(a.venue); if(v) counts[v]++; else other++; });
-    const tabs = [{label:'すべて', value:'', count: auctions.length}]
-      .concat(VENUES.map(v=>({label:v, value:v, count:counts[v]})))
-      .concat(other ? [{label:'その他', value:UNSET, count:other}] : []);
-    el.innerHTML = tabs.map(t => `
-      <button class="cat-tab-btn ${t.value===activeVenue?'active':''}" data-venue="${escapeHtml(t.value)}">
-        ${escapeHtml(t.label)}<span class="cnt">${t.count}</span>
-      </button>`).join('');
-    el.querySelectorAll('[data-venue]').forEach(btn=>{
-      btn.addEventListener('click', ()=>{
-        activeVenue = btn.getAttribute('data-venue');
-        renderAuctionTabs(); renderAuctionDashList();
-      });
-    });
-  }
-
-  function renderAuctionDashList(){
-    let list = auctions.slice();
-    if(activeVenue === UNSET) list = list.filter(a=>!normVenue(a.venue));
-    else if(activeVenue) list = list.filter(a=>normVenue(a.venue)===activeVenue);
-    const el = document.getElementById('dashAuctionList');
-    el.innerHTML = (list.length===0)
-      ? '<div class="empty">登録された入札会エントリーがありません</div>'
-      : list.map(a=>`
-        <div class="small-list-item" style="align-items:flex-start;">
-          <span>
-            <b>${escapeHtml(a.venue)}</b> ${storeBadge(a.store)} ${a.rep? '<span class="rep-tag">'+escapeHtml(a.rep)+'</span>' : ''} ${a.hot? hotLabel(a.hot) : ''}
-            <span class="cust">（${parseStockList(a.stock_nos).length}台）</span><br>
-            <span class="cust">${escapeHtml(a.stock_nos)}</span>
-            ${a.note? '<br><span class="cust">'+escapeHtml(a.note)+'</span>' : ''}
-          </span>
-          <button class="link-del" data-audel2="${a.id}">削除</button>
-        </div>`).join('');
-    el.querySelectorAll('[data-audel2]').forEach(btn=>{
-      btn.addEventListener('click', ()=> deleteAuction(btn.getAttribute('data-audel2')));
-    });
-  }
-
-  // ---------- dashboard ----------
-  const PAGE_SIZE = 5;        // 初期表示の件数
-  let visibleCount = PAGE_SIZE;
-  let filteredCount = 0;      // いまの絞り込み結果の件数
-  let activeCategory = '';
-  let activeDealStore = '';
-
-  function renderCategoryTabs(){
-    const el = document.getElementById('categoryTabs');
-    const counts = {};
-    CATS.forEach(c=>counts[c]=0);
-    deals.forEach(d=>{ if(counts[d.category]!==undefined) counts[d.category]++; });
-    const tabs = [{label:'すべて', value:'', count: deals.length}]
-      .concat(CATS.map(c=>({label:c, value:c, count:counts[c]})));
-    el.innerHTML = tabs.map(t => `
-      <button class="cat-tab-btn ${t.value===activeCategory?'active':''}" data-cat="${escapeHtml(t.value)}">
-        ${escapeHtml(t.label)}<span class="cnt">${t.count}</span>
-      </button>`).join('');
-    el.querySelectorAll('[data-cat]').forEach(btn=>{
-      btn.addEventListener('click', ()=>{
-        visibleCount = PAGE_SIZE;
-        activeCategory = btn.getAttribute('data-cat');
-        syncCatSelect();
-        renderCategoryTabs(); renderDealStoreTabs(); renderTable();
-      });
-    });
-    syncCatSelect();
-  }
-
-  /** カテゴリタブとセレクトの選択状態を合わせる */
-  function syncCatSelect(){
-    const sel = document.getElementById('filterCatSel');
-    if(sel && sel.value !== activeCategory) sel.value = activeCategory;
-  }
-
-  function renderDealStoreTabs(){
-    const el = document.getElementById('dealStoreTabs');
-    const base = activeCategory ? deals.filter(d=>d.category===activeCategory) : deals;
-    const counts = {};
-    STORES.forEach(s=>counts[s]=0);
-    let unset = 0;
-    base.forEach(d=>{ const s=normStore(d.store); if(s) counts[s]++; else unset++; });
-
-    const tabs = [{label:'全店舗', value:'', count: base.length, color:null}]
-      .concat(STORES.map(s=>({label:s, value:s, count:counts[s], color:STORE_COLORS[s]})))
-      .concat([{label:'未設定', value:UNSET, count:unset, color:null}]);
-
-    el.innerHTML = tabs.map(t => {
-      const dot = t.color ? `<span class="store-dot" style="background:${t.color}"></span>`
-                          : (t.value===UNSET ? '<span class="store-dot none"></span>' : '');
-      return `<button class="cat-tab-btn ${t.value===activeDealStore?'active':''}" data-dealstore="${escapeHtml(t.value)}">
-        ${dot}${escapeHtml(t.label)}<span class="cnt">${t.count}</span></button>`;
-    }).join('');
-
-    el.querySelectorAll('[data-dealstore]').forEach(btn=>{
-      btn.addEventListener('click', ()=>{
-        visibleCount = PAGE_SIZE;
-        activeDealStore = btn.getAttribute('data-dealstore');
-        syncStoreSelect();
-        renderDealStoreTabs(); renderTable();
-      });
-    });
-    syncStoreSelect();
-  }
-
-  /** 店舗タブとセレクトの選択状態を合わせる */
-  function syncStoreSelect(){
-    const sel = document.getElementById('filterStoreSel');
-    if(sel && sel.value !== activeDealStore) sel.value = activeDealStore;
-  }
-
-  function renderStats(){
-    const total = deals.length;
-    const hotCount = h => deals.filter(d=>d.hot===h).length;
-    const soon = deals.filter(d=>{ const n=daysUntil(d.deal_date); return n!==null && n>=0 && n<=3; }).length;
-    const overdue = deals.filter(d=>{ const n=daysUntil(d.deal_date); return n!==null && n<0; }).length;
-    const noStore = deals.filter(d=>!normStore(d.store)).length;
-    // 1商談＝1行の運用になったため、車両の実数は在庫番号のユニーク件数で数える
-    const vehicleCount = new Set(
-      deals.map(d=>String(d.stock_no||'').replace(/\u3000/g,' ').trim().toUpperCase())
-           .filter(v=>v!=='')
-    ).size;
-    const cards = [
-      {n: total, l:'総商談件数', cls:''},
-      {n: vehicleCount, l:'対象車両数', cls:''},
-      {n: hotCount('5'), l:'5・回収待ち', cls:'warn'},
-      {n: hotCount('3'), l:'3・承認車輛', cls:''},
-      {n: soon, l:'3日以内の期限', cls:'warn'},
-      {n: overdue, l:'期限超過', cls:overdue>0?'warn':'ok'},
-      {n: noStore, l:'店舗未設定', cls:noStore>0?'':'ok'},
-    ];
-    document.getElementById('statRow').innerHTML = cards.map(c=>`
-      <div class="stat-card ${c.cls}"><div class="n">${c.n}</div><div class="l">${c.l}</div></div>
-    `).join('');
-  }
-
-  /**
-   * 長期化している商談。
-   * 商談期限は入力の仕方がまちまちなので、商談日からの経過日数で判断する。
-   */
-  function renderDeadlines(){
-    const list = deals.filter(d=>d.deal_date)
-      .map(d=>({...d, elapsed: -1 * daysUntil(d.deal_date)}))   // 経過日数（正の値）
-      .filter(d=>!isNaN(d.elapsed))
-      .sort((a,b)=>b.elapsed - a.elapsed)                        // 長い順
-      .slice(0, 15);
-
-    const el = document.getElementById('deadlineList');
-    if(list.length===0){ el.innerHTML = '<div class="empty">登録された商談日がありません</div>'; return; }
-
-    el.innerHTML = list.map(d=>{
-      const cls = d.elapsed >= 60 ? 'elapsed-long' : (d.elapsed >= 30 ? 'elapsed-mid' : '');
-      const label = d.elapsed >= 0 ? d.elapsed + '日経過' : Math.abs(d.elapsed) + '日後';
-      return `
-      <div class="dl-item" data-open="${d.id}" style="cursor:pointer;">
-        <span>${storeDot(d.store)}<span class="stockno">${escapeHtml(d.stock_no)}</span> ${escapeHtml(d.vehicle)} ${hotLabel(d.hot)}</span>
-        <span class="dv ${cls}">${label}<span class="dv-date">${fmtDate(d.deal_date)}〜</span></span>
-      </div>`;
-    }).join('');
-
-    el.querySelectorAll('[data-open]').forEach(node=>{
-      node.addEventListener('click', ()=>{
-        const deal = deals.find(x=>String(x.id)===String(node.getAttribute('data-open')));
-        if(deal) fillForm(deal);
-      });
-    });
-  }
-
-  /** 回収待ち（HOT度5）の商談一覧 */
-  function renderHot5List(){
-    const list = deals.filter(d=>String(d.hot)==='5')
-      .slice()
-      .sort((a,b)=>{
-        const ea = -1 * daysUntil(a.deal_date);
-        const eb = -1 * daysUntil(b.deal_date);
-        if(isNaN(ea) && isNaN(eb)) return 0;
-        if(isNaN(ea)) return 1;
-        if(isNaN(eb)) return -1;
-        return eb - ea;   // 経過日数の長い順
-      });
-
-    const el = document.getElementById('hot5List');
-    if(list.length===0){ el.innerHTML = '<div class="empty">回収待ちの商談はありません</div>'; return; }
-
-    el.innerHTML = list.map(d=>{
-      const e = -1 * daysUntil(d.deal_date);
-      const sub = isNaN(e) ? '' : '<span class="dv-date">' + e + '日経過</span>';
-      return `
-      <div class="dl-item" data-open5="${d.id}" style="cursor:pointer;">
-        <span>${storeDot(d.store)}<span class="stockno">${escapeHtml(d.stock_no)}</span> ${repTag(d.rep)}</span>
-        <span class="cust">${escapeHtml((d.customer1||'').slice(0,18))}${sub}</span>
-      </div>`;
-    }).join('');
-
-    el.querySelectorAll('[data-open5]').forEach(node=>{
-      node.addEventListener('click', ()=>{
-        const deal = deals.find(x=>String(x.id)===String(node.getAttribute('data-open5')));
-        if(deal) fillForm(deal);
-      });
-    });
-  }
-
-  function renderStoreBars(){
-    const counts = {};
-    STORES.forEach(s=>counts[s]=0);
-    let unset = 0;
-    deals.forEach(d=>{ const s=normStore(d.store); if(s) counts[s]++; else unset++; });
-    const rows = STORES.map(s=>({label:s, n:counts[s], color:STORE_COLORS[s]}))
-      .concat([{label:'未設定', n:unset, color:null}]);
-    const max = Math.max(1, ...rows.map(r=>r.n));
-    document.getElementById('storeBars').innerHTML = rows.map(r=>`
-      <div class="bar-row">
-        <div class="bar-label">${r.color? '<span class="store-dot" style="background:'+r.color+'"></span>' : '<span class="store-dot none"></span>'}${r.label}</div>
-        <div class="bar-track"><div class="bar-fill" style="width:${(r.n/max*100).toFixed(0)}%"></div></div>
-        <div class="bar-count">${r.n}</div>
-      </div>`).join('');
-  }
-
-  function renderRepBars(){
-    const counts = {};
-    SALES_REPS.forEach(s=>counts[s]=0);
-    let unset = 0;
-    deals.forEach(d=>{ const r=normRep(d.rep); if(r) counts[r]++; else unset++; });
-    const rows = SALES_REPS.map(s=>({label:s, n:counts[s]}))
-      .filter(r=>r.n>0)
-      .sort((a,b)=>b.n-a.n)
-      .concat([{label:'未設定', n:unset}]);
-    const max = Math.max(1, ...rows.map(r=>r.n));
-    document.getElementById('repBars').innerHTML = rows.map(r=>`
-      <div class="bar-row">
-        <div class="bar-label">${escapeHtml(r.label)}</div>
-        <div class="bar-track"><div class="bar-fill" style="width:${(r.n/max*100).toFixed(0)}%"></div></div>
-        <div class="bar-count">${r.n}</div>
-      </div>`).join('');
-  }
-
-  /** 1行ぶんのHTML（表） */
-  function dealRowHtml(d){
-    const custs = [d.customer1,d.customer2,d.customer3].filter(Boolean)
-      .map(c=>`<div><b>・</b>${escapeHtml(c)}</div>`).join('') || '<span class="cust">-</span>';
-    const n = daysUntil(d.deal_date);
-    const soonCls = (n!==null && n<=3) ? 'deadline-soon' : '';
-    return `
-      <tr>
-        <td style="${storeBar(d.store)}">
-          <span class="cell-main stockno">${escapeHtml(d.stock_no)}</span>
-          <span class="cell-sub">${escapeHtml(d.vehicle) || '-'}</span>
-        </td>
-        <td class="cat-cell">
-          <span class="cell-main"><span class="cat-tag">${escapeHtml(d.category)}</span></span>
-          <span class="cell-sub">${storeBadge(d.store)}</span>
-        </td>
-        <td>${hotLabel(d.hot)}</td>
-        <td>
-          <span class="cell-main">${repTag(d.rep)}</span>
-          <span class="cell-sub ${soonCls}">${fmtDate(d.deal_date) || '-'}</span>
-        </td>
-        <td class="cust">${custs}</td>
-        <td class="cust">${escapeHtml(d.deadline_note)}</td>
-        <td class="row-actions">
-          <button data-edit="${d.id}">編集</button>
-          <button data-del="${d.id}">削除</button>
-        </td>
-      </tr>`;
-  }
-
-  /** 1件ぶんのHTML（モバイルカード） */
-  function dealCardHtml(d){
-    const custs = [d.customer1,d.customer2,d.customer3].filter(Boolean)
-      .map(c=>`<div class="deal-card-cust">・${escapeHtml(c)}</div>`).join('');
-    const n = daysUntil(d.deal_date);
-    const soonCls = (n!==null && n<=3) ? 'deadline-soon' : '';
-    return `
-      <div class="deal-card" style="${storeBar(d.store)}">
-        <div class="deal-card-top">
-          <span class="deal-card-title">${escapeHtml(d.stock_no)}</span>
-          ${hotLabel(d.hot)}
-        </div>
-        <div class="deal-card-sub">${storeBadge(d.store)} ${repTag(d.rep)} <span class="cat-tag">${escapeHtml(d.category)}</span> ${escapeHtml(d.vehicle)}</div>
-        <div class="deal-card-row ${soonCls}"><b>商談日：</b>${fmtDate(d.deal_date) || '-'}</div>
-        ${d.deadline_note ? `<div class="deal-card-row"><b>期限：</b>${escapeHtml(d.deadline_note)}</div>` : ''}
-        ${custs}
-        <div class="deal-card-actions">
-          <button data-edit="${d.id}">編集</button>
-          <button class="dc-del" data-del="${d.id}">削除</button>
-        </div>
-      </div>`;
-  }
-
-  /** 編集・削除ボタンにイベントを付ける */
-  function bindRowActions(root){
-    root.querySelectorAll('[data-edit]').forEach(btn=>{
-      btn.addEventListener('click', ()=>{
-        const deal = deals.find(d=>String(d.id)===String(btn.getAttribute('data-edit')));
-        if(deal) fillForm(deal);
-      });
-    });
-    root.querySelectorAll('[data-del]').forEach(btn=>{
-      btn.addEventListener('click', ()=> deleteDeal(btn.getAttribute('data-del')));
-    });
-  }
-
-  /**
-   * 商談全件タブの表示状態（絞り込み・並び順）。
-   * この端末だけに保存し、他の人の操作には影響されない。
-   */
-  const ALL_VIEW_KEY = 'shodanBoard.allView.v1';
-
-  function saveAllView(){
-    try{
-      localStorage.setItem(ALL_VIEW_KEY, JSON.stringify({
-        q:  document.getElementById('searchInputAll').value,
-        c:  document.getElementById('filterCatAll').value,
-        s:  document.getElementById('filterStoreAll').value,
-        h:  document.getElementById('filterHotAll').value,
-        r:  document.getElementById('filterRepAll').value,
-        o:  document.getElementById('sortAll').value
-      }));
-    }catch(e){ /* 保存できなくても動作に支障はない */ }
-  }
-
-  function loadAllView(){
-    try{
-      const v = JSON.parse(localStorage.getItem(ALL_VIEW_KEY) || '{}');
-      if(v.q !== undefined) document.getElementById('searchInputAll').value = v.q;
-      if(v.c !== undefined) document.getElementById('filterCatAll').value = v.c;
-      if(v.s !== undefined) document.getElementById('filterStoreAll').value = v.s;
-      if(v.h !== undefined) document.getElementById('filterHotAll').value = v.h;
-      if(v.r !== undefined) document.getElementById('filterRepAll').value = v.r;
-      if(v.o !== undefined) document.getElementById('sortAll').value = v.o;
-    }catch(e){ /* 壊れていれば既定のまま */ }
-  }
-
-  const HOT_ORDER = {'5':0, '3':1, 'AA':2, '1':3, 'ラジコン':4, '移動':5, '':6};
-
-  /** 全件タブの並べ替え。元の deals は触らずコピーを並べる */
-  function sortForAll(list, mode){
-    const byDate = (d)=> String(d.deal_date||'');
-    const arr = list.slice();
-
-    if(mode === 'elapsed'){
-      arr.sort((a,b)=>{
-        const ea = -1 * daysUntil(a.deal_date);
-        const eb = -1 * daysUntil(b.deal_date);
-        if(isNaN(ea) && isNaN(eb)) return 0;
-        if(isNaN(ea)) return 1;
-        if(isNaN(eb)) return -1;
-        return eb - ea;
-      });
-    }else if(mode === 'date_desc'){
-      arr.sort((a,b)=> byDate(b).localeCompare(byDate(a)));
-    }else if(mode === 'date_asc'){
-      arr.sort((a,b)=>{
-        if(!byDate(a)) return 1;
-        if(!byDate(b)) return -1;
-        return byDate(a).localeCompare(byDate(b));
-      });
-    }else if(mode === 'hot'){
-      arr.sort((a,b)=>{
-        const ha = HOT_ORDER[String(a.hot||'')] !== undefined ? HOT_ORDER[String(a.hot||'')] : 9;
-        const hb = HOT_ORDER[String(b.hot||'')] !== undefined ? HOT_ORDER[String(b.hot||'')] : 9;
-        if(ha !== hb) return ha - hb;
-        return compareForStock(a, b);
-      });
-    }else if(mode === 'rep'){
-      arr.sort((a,b)=>{
-        const ra = normRep(a.rep), rb = normRep(b.rep);
-        if(ra !== rb){
-          if(!ra) return 1;
-          if(!rb) return -1;
-          return SALES_REPS.indexOf(ra) - SALES_REPS.indexOf(rb);
-        }
-        return compareForStock(a, b);
-      });
-    }else{
-      arr.sort(compareForStock);
-    }
-    return arr;
-  }
-
-  /** 商談全件タブ。件数制限なしで全部出す */
-  function renderAllTable(){
-    const q = document.getElementById('searchInputAll').value.trim().toLowerCase();
-    const fc = document.getElementById('filterCatAll').value;
-    const fs = document.getElementById('filterStoreAll').value;
-    const fh = document.getElementById('filterHotAll').value;
-    const fr = document.getElementById('filterRepAll').value;
-
-    let list = deals.slice();
-    if(fc) list = list.filter(d=>d.category===fc);
-    if(fs === UNSET) list = list.filter(d=>!normStore(d.store));
-    else if(fs) list = list.filter(d=>normStore(d.store)===fs);
-    if(fh) list = list.filter(d=>d.hot===fh);
-    if(fr === UNSET) list = list.filter(d=>!normRep(d.rep));
-    else if(fr) list = list.filter(d=>normRep(d.rep)===fr);
-    if(q) list = list.filter(d => [d.stock_no,d.vehicle,d.store,d.rep,d.customer1,d.customer2,d.customer3,d.deadline_note].join(' ').toLowerCase().includes(q));
-
-    list = sortForAll(list, document.getElementById('sortAll').value);
-    saveAllView();
-
-    document.getElementById('allCount').textContent = `全 ${list.length} 件 / 総 ${deals.length} 件`;
-    const hitAll = renderContractHit('contractHitAll', q);
-    document.getElementById('tableEmptyAll').style.display = (list.length || hitAll)? 'none':'block';
-
-    const body = document.getElementById('tableBodyAll');
-    body.innerHTML = list.map(dealRowHtml).join('');
-    bindRowActions(body);
-
-    const cards = document.getElementById('tableCardsAll');
-    cards.innerHTML = list.map(dealCardHtml).join('');
-    bindRowActions(cards);
-  }
-
-  function renderTable(){
-    const q = document.getElementById('searchInput').value.trim().toLowerCase();
-    const fh = document.getElementById('filterHot').value;
-    const fr = document.getElementById('filterRep').value;
-    let list = deals.slice();
-    if(activeCategory) list = list.filter(d=>d.category===activeCategory);
-    if(activeDealStore === UNSET) list = list.filter(d=>!normStore(d.store));
-    else if(activeDealStore) list = list.filter(d=>normStore(d.store)===activeDealStore);
-    if(fh) list = list.filter(d=>d.hot===fh);
-    if(fr === UNSET) list = list.filter(d=>!normRep(d.rep));
-    else if(fr) list = list.filter(d=>normRep(d.rep)===fr);
-    if(q) list = list.filter(d => [d.stock_no,d.vehicle,d.store,d.rep,d.customer1,d.customer2,d.customer3,d.deadline_note].join(' ').toLowerCase().includes(q));
-
-    document.getElementById('tableCount').textContent = `全 ${list.length} 件 / 総 ${deals.length} 件`;
-    const body = document.getElementById('tableBody');
-    const hitDash = renderContractHit('contractHit', q);
-    document.getElementById('tableEmpty').style.display = (list.length || hitDash)? 'none':'block';
-
-    // 初期は5件だけ。残りは「もっと見る」で追加表示する
-    if(visibleCount > list.length) visibleCount = Math.max(PAGE_SIZE, list.length);
-    const shown = list.slice(0, visibleCount);
-    const rest = list.length - shown.length;
-
-    filteredCount = list.length;
-    const moreWrap = document.getElementById('moreWrap');
-    const moreBtn = document.getElementById('moreBtn');
-    if(rest > 0){
-      moreWrap.style.display = 'block';
-      moreBtn.textContent = 'もっと見る（残り ' + rest + ' 件をすべて表示）';
-    }else{
-      moreWrap.style.display = 'none';
-    }
-
-    const body2 = document.getElementById('tableBody');
-    body2.innerHTML = shown.map(dealRowHtml).join('');
-    bindRowActions(body2);
-
-    const cardsEl = document.getElementById('tableCardsMobile');
-    cardsEl.innerHTML = shown.map(dealCardHtml).join('');
-    bindRowActions(cardsEl);
-  }
-
-  function renderAll(){
-    renderStats();
-    renderDeadlines();
-    renderRepBars();
-    renderStoreBars();
-    renderHot5List();
-    renderCategoryTabs();
-    renderDealStoreTabs();
-    renderTable();
-    renderAllTable();
-    renderQuickList();
-    renderSidebarLists();
-    renderContractTabs();
-    renderContractTable();
-    renderAuctionTabs();
-    renderAuctionDashList();
-  }
-
-  // ---------- export ----------
-  function handleExport(){
-    const payload = { exported_at: new Date().toISOString(), deals, contracted, auctions };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `商談ボード_backup_${new Date().toISOString().slice(0,10)}.json`;
-    document.body.appendChild(a); a.click(); a.remove();
-    URL.revokeObjectURL(url);
-  }
-
-  // ---------- clock ----------
-  function tickClock(){
-    const now = new Date();
-    document.getElementById('clockTime').textContent =
-      String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
-    document.getElementById('clockDate').textContent =
-      now.getFullYear()+'/'+String(now.getMonth()+1).padStart(2,'0')+'/'+String(now.getDate()).padStart(2,'0');
-  }
-
-  // ---------- スマホ向けの折りたたみ ----------
-  function isMobile(){ return window.matchMedia('(max-width: 640px)').matches; }
-
-  function initCollapse(){
-    document.querySelectorAll('.card.mobile-collapse').forEach(card=>{
-      const h2 = card.querySelector('h2');
-      if(!h2 || h2.querySelector('.collapse-mark')) return;
-      const mark = document.createElement('span');
-      mark.className = 'collapse-mark';
-      mark.textContent = '▼';
-      h2.appendChild(mark);
-      h2.addEventListener('click', (e)=>{
-        if(!isMobile()) return;
-        // 見出し内のボタン（今すぐ更新・バックアップ）では開閉しない
-        if(e.target.closest('button')) return;
-        card.dataset.touched = '1';
-        card.classList.toggle('collapsed');
-      });
-    });
-    applyCollapseDefault();
-  }
-
-  /**
-   * スマホでは最初たたんでおく。ただし商談一覧だけは開いたままにする。
-   * 一度手で開閉したカードは、その状態を保つ。
-   */
-  function applyCollapseDefault(){
-    const mobile = isMobile();
-    document.querySelectorAll('.card.mobile-collapse').forEach(card=>{
-      if(card.dataset.touched === '1') return;          // 利用者が操作済みなら触らない
-      const keepOpen = (card.id === 'dealListCard');
-      card.classList.toggle('collapsed', mobile && !keepOpen);
-    });
-  }
-
-  function initToTop(){
-    const btn = document.getElementById('toTop');
-    if(!btn) return;
-    btn.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
-    window.addEventListener('scroll', ()=>{
-      btn.classList.toggle('show', window.scrollY > 400);
-    }, {passive:true});
-  }
-
-  // ---------- tabs ----------
-  function initTabs(){
-    document.querySelectorAll('.tab-btn').forEach(btn=>{
-      btn.addEventListener('click', ()=>{
-        const tab = btn.dataset.tab;
-        document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
-        document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-        document.getElementById('panel-'+tab).classList.add('active');
-        if(tab==='dash') renderAll();
-        window.scrollTo({top:0, behavior:'auto'});
-      });
-    });
-  }
-
-  async function init(){
-    initTabs();
-    initSelects();
-    initCollapse();
-    initToTop();
-    window.addEventListener('resize', applyCollapseDefault);
-    resetForm();
-    tickClock();
-    setInterval(tickClock, 30000);
-
-    document.getElementById('dealForm').addEventListener('submit', handleSubmit);
-    document.getElementById('clearBtn').addEventListener('click', resetForm);
-    document.getElementById('quickSearch').addEventListener('input', renderQuickList);
-    document.getElementById('searchInput').addEventListener('input', ()=>{ visibleCount = PAGE_SIZE; renderTable(); });
-    document.getElementById('filterHot').addEventListener('change', ()=>{ visibleCount = PAGE_SIZE; renderTable(); });
-    document.getElementById('filterRep').addEventListener('change', ()=>{ visibleCount = PAGE_SIZE; renderTable(); });
-    document.getElementById('resetAll').addEventListener('click', ()=>{
-      ['searchInputAll','filterCatAll','filterStoreAll','filterHotAll','filterRepAll'].forEach(id=>{
-        document.getElementById(id).value = '';
-      });
-      document.getElementById('sortAll').value = 'stock';
-      renderAllTable();
-    });
-    ['searchInputAll','filterCatAll','filterStoreAll','filterHotAll','filterRepAll','sortAll'].forEach(id=>{
-      const el = document.getElementById(id);
-      el.addEventListener('input', renderAllTable);
-      el.addEventListener('change', renderAllTable);
-    });
-    document.getElementById('moreBtn').addEventListener('click', ()=>{
-      visibleCount = filteredCount;   // 残りをすべて表示する
-      renderTable();
-    });
-    document.getElementById('filterStoreSel').addEventListener('change', (e)=>{
-      visibleCount = PAGE_SIZE;
-      activeDealStore = e.target.value;
-      renderDealStoreTabs();
-      renderTable();
-    });
-    document.getElementById('filterCatSel').addEventListener('change', (e)=>{
-      visibleCount = PAGE_SIZE;
-      activeCategory = e.target.value;
-      renderCategoryTabs();
-      renderDealStoreTabs();
-      renderTable();
-    });
-    document.getElementById('contractForm').addEventListener('submit', handleContractSubmit);
-    document.getElementById('auctionForm').addEventListener('submit', handleAuctionSubmit);
-    ['au_venue','au_store','au_rep','au_note','au_stocks','au_bulk','au_deal_date','au_hot'].forEach(id=>{
-      const el = document.getElementById(id);
-      if(el) el.addEventListener('input', renderAuctionPreview);
-      if(el) el.addEventListener('change', renderAuctionPreview);
-    });
-    renderAuctionPreview();
-    document.getElementById('exportBtn').addEventListener('click', handleExport);
-
-    loadAllView();
-
-    await loadAll();
-    renderAll();
-    renderSyncInfo(false);
-    startAutoSync();
-  }
-
-  init();
-})();
+if (window.__VC_DATA__) start(window.__VC_DATA__); else load();
 </script>
 </body>
 </html>
