@@ -61,6 +61,33 @@
   }
   .tab-btn.active{background:var(--bg);color:var(--navy);border-color:transparent;}
 
+  .sa-mount{margin-top:6px;color:#fff;}
+  .ac-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;align-items:end;}
+  .ac-form .field{margin:0;}
+  .ac-form .field label{display:block;font-size:13px;color:var(--ink-dim);margin-bottom:4px;}
+  .ac-form input,.ac-form select{width:100%;box-sizing:border-box;min-height:42px;line-height:1.4;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:15px;font-family:var(--sans);background:#fff;}
+  .ac-actions{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;}
+  .ac-form .msg{grid-column:1/-1;min-height:20px;font-size:14px;}
+  .ac-form .msg.err{color:var(--red);}
+  .ac-temp{margin-top:12px;padding:14px 16px;border:2px solid var(--orange);border-radius:10px;background:#fff7ef;font-size:15px;}
+  .ac-temp code{font-family:var(--mono);font-size:22px;letter-spacing:.08em;color:var(--orange-deep);margin:0 8px;user-select:all;}
+  .ac-row{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line-soft);font-size:15px;}
+  .ac-row:last-child{border-bottom:none;}
+  .ac-row .em{color:var(--ink-dim);font-size:13px;word-break:break-all;}
+  .ac-row .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;margin-left:6px;vertical-align:middle;}
+  .ac-row .tag.admin{background:var(--navy);color:#fff;}
+  .ac-row .tag.off{background:#fde8ea;color:var(--red);}
+  .ac-row .tag.chg{background:#fff1df;color:var(--orange-deep);}
+  .ac-row .ops{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;}
+  .ac-row .ops button{background:#fff;border:1px solid var(--line);border-radius:6px;padding:4px 10px;font-size:13px;cursor:pointer;font-family:var(--sans);}
+  .ac-row .ops button:hover{border-color:var(--navy);color:var(--navy);}
+  .ac-row.off{opacity:.6;}
+  @media (max-width:640px){
+    .ac-form{grid-template-columns:1fr;}
+    .ac-row{grid-template-columns:1fr;}
+    .ac-row .ops{justify-content:flex-start;}
+    .sa-mount{margin-top:0;}
+  }
   .panel{display:none;padding:24px 0 0;}
   .panel.active{display:block;}
 
@@ -356,7 +383,7 @@
     .brand-title{font-size:18px;gap:7px;}
     .brand-title .ver{font-size:10px;padding:1px 6px;}
     .clock b{font-size:14px;}
-    .clock span{display:none;}
+    .clock > span{display:none;}
 
     /* --- 下部ナビを低く --- */
     .bottom-nav{padding:3px 6px calc(3px + env(safe-area-inset-bottom));}
@@ -475,13 +502,15 @@
       <h1 class="brand-title">商談ボード <span class="ver">v1.2</span></h1>
       <p class="brand-sub">在庫車輌の商談状況をリアルタイムに共有します・入力データはGoogleスプレッドシートに自動保存されます</p>
     </div>
-    <div class="clock"><b id="clockTime">--:--</b><span id="clockDate">----/--/--</span></div>
+    <div class="clock"><b id="clockTime">--:--</b><span id="clockDate">----/--/--</span>
+      <div id="saMount" class="sa-mount"></div></div>
   </div>
   <div class="wrap">
     <div class="tabs">
       <button class="tab-btn active" data-tab="dash">▤ ダッシュボード</button>
       <button class="tab-btn" data-tab="all">☰ 商談全件</button>
       <button class="tab-btn" data-tab="form">＋ 入力フォーム</button>
+      <button class="tab-btn admin-only" data-tab="acct" style="display:none">👤 アカウント管理</button>
     </div>
   </div>
 </div>
@@ -490,6 +519,7 @@
   <button class="tab-btn bn-btn active" data-tab="dash"><span class="bn-icon">▤</span><span>ダッシュボード</span></button>
   <button class="tab-btn bn-btn" data-tab="all"><span class="bn-icon">☰</span><span>全件</span></button>
   <button class="tab-btn bn-btn" data-tab="form"><span class="bn-icon">＋</span><span>入力</span></button>
+  <button class="tab-btn bn-btn admin-only" data-tab="acct" style="display:none"><span class="bn-icon">👤</span><span>アカウント</span></button>
 </nav>
 
 <div class="sync-toast" id="syncToast"></div>
@@ -832,8 +862,213 @@
     </div>
   </div>
 
+  <!-- ACCOUNT PANEL（管理者のみ） -->
+  <div class="panel" id="panel-acct">
+    <div class="card">
+      <h2 id="acFormTitle">アカウントを追加 <span>商談ボード・日報・車両検索で共通</span></h2>
+      <form id="acForm" class="ac-form" autocomplete="off">
+        <div class="field"><label>メールアドレス</label><input type="email" id="ac_email" required></div>
+        <div class="field"><label>名前</label><input type="text" id="ac_name" required placeholder="例：草場 太郎"></div>
+        <div class="field"><label>所属店舗</label><input type="text" id="ac_store" list="acStoreList" placeholder="例：東京"><datalist id="acStoreList"></datalist></div>
+        <div class="field"><label>営業担当名（商談ボード）</label><select id="ac_rep"></select></div>
+        <div class="field"><label>権限</label><select id="ac_role"><option value="member">一般</option><option value="admin">管理者</option></select></div>
+        <div class="field ac-active" style="display:none"><label>状態</label><select id="ac_active"><option value="true">有効</option><option value="false">停止</option></select></div>
+        <div class="ac-actions">
+          <button type="submit" class="btn btn-primary" id="acSubmit">追加して仮パスワードを発行</button>
+          <button type="button" class="btn btn-ghost" id="acCancel" style="display:none">追加に戻る</button>
+        </div>
+        <div class="msg" id="acMsg"></div>
+      </form>
+      <div class="ac-temp" id="acTemp" style="display:none"></div>
+    </div>
+    <div class="card">
+      <h2>アカウント一覧 <span id="acCount"></span></h2>
+      <div id="acList"><div class="empty">読み込み中…</div></div>
+    </div>
+  </div>
+
   <p class="footnote">&copy;M-Creative Lounge合同会社</p>
 </div>
+
+<!-- ===== 共通ログイン（商談ボード・日報で共通。同じドメインなので一度ログインすれば両方で使える） ===== -->
+<style>
+  .sa-overlay{position:fixed;inset:0;z-index:9999;background:rgba(22,41,63,.72);display:none;align-items:center;justify-content:center;padding:16px;}
+  .sa-overlay.on{display:flex;}
+  .sa-box{background:#fff;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.25);width:100%;max-width:380px;padding:26px 24px 22px;font-family:-apple-system,'Hiragino Sans','Yu Gothic','Noto Sans JP',sans-serif;color:#1f2d3d;}
+  .sa-box h2{margin:0 0 4px;font-size:20px;color:#1e3a5f;}
+  .sa-box .sa-sub{margin:0 0 16px;font-size:13px;color:#64748b;}
+  .sa-box label{display:block;font-size:13px;color:#64748b;margin:12px 0 4px;font-weight:bold;}
+  .sa-box input{width:100%;box-sizing:border-box;height:44px;border:1px solid #cfd8e3;border-radius:8px;padding:0 12px;font-size:16px;}
+  .sa-box input:focus{outline:2px solid #2563eb;border-color:#2563eb;}
+  .sa-box .sa-btn{width:100%;height:46px;margin-top:18px;border:0;border-radius:8px;background:#1e3a5f;color:#fff;font-size:16px;font-weight:bold;cursor:pointer;}
+  .sa-box .sa-btn:disabled{opacity:.6;cursor:default;}
+  .sa-box .sa-link{display:block;margin:12px auto 0;background:none;border:0;color:#64748b;font-size:13px;text-decoration:underline;cursor:pointer;}
+  .sa-box .sa-err{min-height:20px;margin-top:10px;color:#d64550;font-size:14px;font-weight:bold;}
+  .sa-box .sa-note{font-size:12px;color:#64748b;margin-top:8px;}
+  .sa-user{display:inline-flex;align-items:center;gap:8px;font-size:13px;flex-wrap:wrap;}
+  .sa-user .sa-name{font-weight:bold;}
+  .sa-user button{background:rgba(255,255,255,.16);color:inherit;border:1px solid rgba(255,255,255,.35);border-radius:6px;padding:3px 9px;font-size:12px;cursor:pointer;}
+</style>
+<div class="sa-overlay" id="saOverlay" role="dialog" aria-modal="true" aria-labelledby="saTitle">
+  <form class="sa-box" id="saForm" autocomplete="on" novalidate>
+    <h2 id="saTitle">ログイン</h2>
+    <p class="sa-sub" id="saSub">商談ボード・日報・車両検索で共通のアカウントです</p>
+    <div id="saLoginFields">
+      <label for="saEmail">メールアドレス</label>
+      <input type="email" id="saEmail" autocomplete="username" required>
+      <label for="saPw">パスワード</label>
+      <input type="password" id="saPw" autocomplete="current-password" required>
+    </div>
+    <div id="saChangeFields" style="display:none">
+      <label for="saCur">今のパスワード</label>
+      <input type="password" id="saCur" autocomplete="current-password">
+      <label for="saNew">新しいパスワード（8文字以上）</label>
+      <input type="password" id="saNew" autocomplete="new-password">
+      <label for="saNew2">新しいパスワード（確認）</label>
+      <input type="password" id="saNew2" autocomplete="new-password">
+    </div>
+    <div class="sa-err" id="saErr"></div>
+    <button type="submit" class="sa-btn" id="saBtn">ログイン</button>
+    <button type="button" class="sa-link" id="saCancel" style="display:none">キャンセル</button>
+    <p class="sa-note" id="saNote">パスワードを忘れたときは管理者に再発行を依頼してください。</p>
+  </form>
+</div>
+<script>
+/**
+ * ShimaAuth：ログイン状態の管理
+ *   ShimaAuth.init({ api: GAS_API_URL, system: 'shodan', onReady: () => {...}, mount: 要素 })
+ *   ShimaAuth.token()  … API呼び出しに付けるトークン
+ *   ShimaAuth.check(json) … APIの応答が「ログインが必要」なら再ログイン画面を出して true を返す
+ */
+window.ShimaAuth = (function () {
+  const KEY = 'shima_auth_v1';
+  let cfg = null, mode = 'login', readyDone = false, waiters = [];
+  const $ = id => document.getElementById(id);
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
+  function save(v) { try { if (v) localStorage.setItem(KEY, JSON.stringify(v)); else localStorage.removeItem(KEY); } catch (e) {} }
+  let state = load();
+
+  function token() { return state && state.token || ''; }
+  function user() { return state && state.user || null; }
+  function isAdmin() { return !!(user() && user().role === 'admin'); }
+
+  async function post(body) {
+    const res = await fetch(cfg.api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+    return res.json();
+  }
+  function setMode(m) {
+    mode = m;
+    const change = m !== 'login';
+    $('saLoginFields').style.display = change ? 'none' : '';
+    $('saChangeFields').style.display = change ? '' : 'none';
+    $('saTitle').textContent = m === 'login' ? 'ログイン' : (m === 'force' ? 'パスワードを変更してください' : 'パスワード変更');
+    $('saSub').textContent = m === 'force' ? '仮パスワードでログインしました。自分のパスワードを決めてください'
+      : (m === 'change' ? 'ほかの端末ではログアウトされます' : '商談ボード・日報・車両検索で共通のアカウントです');
+    $('saBtn').textContent = change ? '変更する' : 'ログイン';
+    $('saCancel').style.display = m === 'change' ? '' : 'none';
+    $('saNote').style.display = m === 'login' ? '' : 'none';
+    $('saCur').parentNode && ($('saCur').style.display = $('saCur').previousElementSibling.style.display = m === 'force' ? 'none' : '');
+    $('saErr').textContent = '';
+    ['saCur', 'saNew', 'saNew2', 'saPw'].forEach(id => { $(id).value = ''; });
+  }
+  function show(m) {
+    setMode(m || 'login');
+    $('saOverlay').classList.add('on');
+    setTimeout(() => { const f = m === 'login' || !m ? ($('saEmail').value ? $('saPw') : $('saEmail')) : (m === 'force' ? $('saNew') : $('saCur')); f && f.focus(); }, 30);
+  }
+  function hide() { $('saOverlay').classList.remove('on'); }
+
+  function renderUser() {
+    if (!cfg || !cfg.mount) return;
+    const u = user();
+    cfg.mount.innerHTML = u ? `<span class="sa-user"><span class="sa-name"></span>
+      <button type="button" data-sa="pw">パスワード変更</button><button type="button" data-sa="out">ログアウト</button></span>` : '';
+    if (u) cfg.mount.querySelector('.sa-name').textContent = u.name + (u.role === 'admin' ? '（管理者）' : '');
+  }
+  function ready() {
+    hide(); renderUser();
+    if (!readyDone) { readyDone = true; cfg.onReady && cfg.onReady(user()); }
+    else if (cfg.onRelogin) cfg.onRelogin(user());
+    const w = waiters; waiters = []; w.forEach(f => f());
+  }
+
+  async function submit(e) {
+    e.preventDefault();
+    const err = $('saErr'), btn = $('saBtn');
+    err.textContent = '';
+    btn.disabled = true;
+    try {
+      if (mode === 'login') {
+        if (!$('saEmail').value.trim() || !$('saPw').value) { err.textContent = 'メールアドレスとパスワードを入力してください'; return; }
+        const j = await post({ action: 'login', email: $('saEmail').value.trim(), password: $('saPw').value });
+        if (!j.ok) { err.textContent = j.error || 'ログインできませんでした'; return; }
+        state = { token: j.data.token, user: j.data.user, pw: $('saPw').value };
+        if (j.data.user.must_change) { save({ token: state.token, user: state.user }); show('force'); return; }
+        delete state.pw; save(state); ready();
+      } else {
+        const nw = $('saNew').value, nw2 = $('saNew2').value;
+        if (nw.length < 8) { err.textContent = '新しいパスワードは8文字以上にしてください'; return; }
+        if (nw !== nw2) { err.textContent = '確認用のパスワードが一致しません'; return; }
+        const cur = mode === 'force' ? (state && state.pw) || '' : $('saCur').value;
+        const j = await post({ action: 'changePassword', token: token(), current: cur, next: nw });
+        if (!j.ok) { if (j.auth) { logout(true); return; } err.textContent = j.error || '変更できませんでした'; return; }
+        state = { token: token(), user: j.data.user }; save(state);
+        if (mode === 'change') { hide(); renderUser(); alert('パスワードを変更しました'); } else ready();
+      }
+    } catch (ex) {
+      err.textContent = '通信できませんでした：' + ex.message;
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function logout(silent) {
+    const t = token();
+    state = null; save(null); renderUser();
+    if (t && !silent) { try { await post({ action: 'logout', token: t }); } catch (e) {} }
+    show('login');
+  }
+
+  /** APIの応答を見て、ログイン切れなら再ログインを促す */
+  function check(json) {
+    if (json && json.auth) {
+      state = null; save(null); renderUser();
+      show('login');
+      return true;
+    }
+    return false;
+  }
+  /** 再ログインが終わるまで待つ */
+  function whenReady() { return new Promise(r => { if (token() && !$('saOverlay').classList.contains('on')) r(); else waiters.push(r); }); }
+
+  function init(c) {
+    cfg = c;
+    $('saForm').addEventListener('submit', submit);
+    $('saCancel').addEventListener('click', hide);
+    document.addEventListener('click', e => {
+      const b = e.target.closest('[data-sa]'); if (!b) return;
+      if (b.dataset.sa === 'out') { if (confirm('ログアウトしますか？')) logout(); }
+      if (b.dataset.sa === 'pw') show('change');
+    });
+    window.addEventListener('storage', e => {       // 別タブ（日報⇔商談ボード）でのログイン・ログアウトに追従
+      if (e.key !== KEY) return;
+      state = load(); renderUser();
+      if (!state) show('login'); else if ($('saOverlay').classList.contains('on') && !state.user.must_change) ready();
+    });
+    if (state && state.user && state.user.must_change) { state = null; save(null); }
+    if (!token()) { show('login'); return; }
+    ready();
+    // 名前・権限の変更を拾うため、裏で最新のアカウント情報を取り直す
+    post({ action: 'me', token: token() }).then(j => {
+      if (check(j)) return;
+      if (j.ok) { state.user = j.data.user; save(state); renderUser(); cfg.onUser && cfg.onUser(state.user); }
+    }).catch(() => {});
+  }
+
+  return { init, token, user, isAdmin, check, whenReady, logout, post, show };
+})();
+</script>
+<!-- ===== 共通ログインここまで ===== -->
 
 <script>
 (function(){
@@ -895,9 +1130,14 @@
   }
 
   // ---------- API ----------
+  /** ログイン切れの応答なら再ログイン画面を出して処理を止める */
+  function authGuard(json){
+    if(ShimaAuth.check(json)){ const e = new Error('ログインしてください'); e.auth = true; throw e; }
+  }
   async function apiGet(type){
-    const res = await fetch(GAS_API_URL + '?type=' + encodeURIComponent(type));
+    const res = await fetch(GAS_API_URL + '?type=' + encodeURIComponent(type) + '&token=' + encodeURIComponent(ShimaAuth.token()));
     const json = await res.json();
+    authGuard(json);
     if(!json.ok) throw new Error(json.error || 'API error');
     return json.data || [];
   }
@@ -905,9 +1145,10 @@
     const res = await fetch(GAS_API_URL, {
       method:'POST',
       headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body: JSON.stringify({type, action:'upsert', record, baseUpdatedAt})
+      body: JSON.stringify({type, action:'upsert', record, baseUpdatedAt, token: ShimaAuth.token()})
     });
     const json = await res.json();
+    authGuard(json);
     if(!json.ok){
       const err = new Error(json.message || json.error || 'API error');
       err.code = json.error;          // 'conflict' / 'busy' など
@@ -920,9 +1161,10 @@
     const res = await fetch(GAS_API_URL, {
       method:'POST',
       headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body: JSON.stringify({type, action:'bulkUpsert', records})
+      body: JSON.stringify({type, action:'bulkUpsert', records, token: ShimaAuth.token()})
     });
     const json = await res.json();
+    authGuard(json);
     if(!json.ok) throw new Error(json.message || json.error || 'API error');
     return json.result;
   }
@@ -930,9 +1172,10 @@
     const res = await fetch(GAS_API_URL, {
       method:'POST',
       headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body: JSON.stringify({type, action:'bulkDelete', ids})
+      body: JSON.stringify({type, action:'bulkDelete', ids, token: ShimaAuth.token()})
     });
     const json = await res.json();
+    authGuard(json);
     if(!json.ok) throw new Error(json.message || json.error || 'API error');
     return json.result;
   }
@@ -941,9 +1184,10 @@
     const res = await fetch(GAS_API_URL, {
       method:'POST',
       headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body: JSON.stringify({type, action:'delete', id})
+      body: JSON.stringify({type, action:'delete', id, token: ShimaAuth.token()})
     });
     const json = await res.json();
+    authGuard(json);
     if(!json.ok) throw new Error(json.error || 'API error');
     return json.result;
   }
@@ -960,6 +1204,7 @@
       lastSyncedAt = new Date();
     }catch(e){
       console.error(e);
+      if(e.auth) return;
       showApiWarning('データの取得に失敗しました: ' + e.message);
     }
   }
@@ -1013,7 +1258,7 @@
    * 中身が変わっていなければ再描画しない（スクロール位置や操作中の入力を乱さないため）。
    */
   async function syncNow(manual){
-    if(!apiReady || syncing || saving) return;
+    if(!apiReady || syncing || saving || !ShimaAuth.token()) return;
     syncing = true;
     try{
       const [d, c, a] = await Promise.all([
@@ -1244,6 +1489,9 @@
     document.getElementById('f_category').value='平ボディ';
     document.getElementById('f_store').value='';
     document.getElementById('f_rep').value='';
+    const me = ShimaAuth.user();
+    if(me && me.rep && SALES_REPS.indexOf(me.rep) >= 0) document.getElementById('f_rep').value = me.rep;
+    if(me && me.store && STORES.indexOf(me.store) >= 0) document.getElementById('f_store').value = me.store;
     document.getElementById('f_stock_no').value='';
     document.getElementById('f_vehicle').value='';
     document.getElementById('f_hot').value='1';
@@ -2280,6 +2528,7 @@
         document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
         document.getElementById('panel-'+tab).classList.add('active');
         if(tab==='dash') renderAll();
+        if(tab==='acct') loadAccounts();
         window.scrollTo({top:0, behavior:'auto'});
       });
     });
@@ -2348,7 +2597,162 @@
     startAutoSync();
   }
 
-  init();
+  // ---------- ログインユーザー・アカウント管理 ----------
+  function applyUser(){
+    const admin = ShimaAuth.isAdmin();
+    document.querySelectorAll('.admin-only').forEach(el=>{ el.style.display = admin ? '' : 'none'; });
+    if(!admin && document.getElementById('panel-acct').classList.contains('active')){
+      document.querySelector('.tab-btn[data-tab="dash"]').click();
+    }
+  }
+
+  let accounts = [];
+  let acEditing = null;
+  let acInit = false;
+
+  async function acPost(body){
+    body.token = ShimaAuth.token();
+    const res = await fetch(GAS_API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(body) });
+    const json = await res.json();
+    authGuard(json);
+    if(!json.ok) throw new Error(json.error || 'エラー');
+    return json.data;
+  }
+
+  function initAccountForm(){
+    if(acInit) return; acInit = true;
+    document.getElementById('acStoreList').innerHTML = STORES.map(s=>`<option value="${s}">`).join('');
+    document.getElementById('ac_rep').innerHTML = '<option value="">（なし）</option>'
+      + SALES_REPS.map(s=>`<option value="${s}">${s}</option>`).join('');
+    document.getElementById('acForm').addEventListener('submit', saveAccount);
+    document.getElementById('acCancel').addEventListener('click', ()=> editAccount(null));
+    document.getElementById('acList').addEventListener('click', onAccountListClick);
+  }
+
+  async function loadAccounts(){
+    initAccountForm();
+    if(!ShimaAuth.isAdmin()) return;
+    try{
+      accounts = await acPost({action:'listAccounts'});
+      renderAccounts();
+    }catch(e){
+      if(!e.auth) document.getElementById('acList').innerHTML = '<div class="empty">読み込めませんでした：' + escapeHtml(e.message) + '</div>';
+    }
+  }
+
+  function renderAccounts(){
+    const meEmail = (ShimaAuth.user() || {}).email;
+    const list = accounts.slice().sort((a,b)=> (b.active - a.active) || (a.role===b.role ? 0 : (a.role==='admin' ? -1 : 1)) || String(a.store).localeCompare(String(b.store),'ja') || String(a.name).localeCompare(String(b.name),'ja'));
+    document.getElementById('acCount').textContent = '有効 ' + accounts.filter(a=>a.active).length + ' 件 / 全 ' + accounts.length + ' 件';
+    document.getElementById('acList').innerHTML = list.length ? list.map(a=>`
+      <div class="ac-row ${a.active ? '' : 'off'}">
+        <div><b>${escapeHtml(a.name)}</b>${a.role==='admin' ? '<span class="tag admin">管理者</span>' : ''}${a.active ? '' : '<span class="tag off">停止中</span>'}${a.must_change && a.active ? '<span class="tag chg">仮パスワード</span>' : ''}
+          <div class="em">${escapeHtml(a.email)}${a.email===meEmail ? '（自分）' : ''}</div></div>
+        <div>${a.store ? storeBadge(a.store) || escapeHtml(a.store) : '<span class="cust">店舗なし</span>'}</div>
+        <div class="cust">${a.rep ? '営業：' + escapeHtml(a.rep) : ''}${a.last_login ? '<br>最終ログイン ' + escapeHtml(fmtDateTime(a.last_login)) : '<br>未ログイン'}</div>
+        <div class="ops">
+          <button type="button" data-ac-edit="${escapeHtml(a.email)}">編集</button>
+          <button type="button" data-ac-reset="${escapeHtml(a.email)}">パスワード再発行</button>
+          ${a.email===meEmail ? '' : `<button type="button" data-ac-toggle="${escapeHtml(a.email)}">${a.active ? '停止' : '再開'}</button>`}
+        </div>
+      </div>`).join('') : '<div class="empty">アカウントがありません</div>';
+  }
+
+  function fmtDateTime(iso){
+    const d = new Date(iso); if(isNaN(d)) return iso;
+    return d.getFullYear() + '/' + (d.getMonth()+1) + '/' + d.getDate() + ' ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+  }
+
+  function editAccount(a){
+    acEditing = a ? a.email : null;
+    const f = id => document.getElementById(id);
+    f('ac_email').value = a ? a.email : '';
+    f('ac_email').disabled = !!a;
+    f('ac_name').value = a ? a.name : '';
+    f('ac_store').value = a ? a.store : '';
+    f('ac_rep').value = a && SALES_REPS.indexOf(a.rep) >= 0 ? a.rep : '';
+    f('ac_role').value = a ? a.role : 'member';
+    f('ac_active').value = a && !a.active ? 'false' : 'true';
+    document.querySelector('.ac-active').style.display = a ? '' : 'none';
+    f('acSubmit').textContent = a ? '変更を保存' : '追加して仮パスワードを発行';
+    f('acCancel').style.display = a ? '' : 'none';
+    f('acFormTitle').innerHTML = a ? 'アカウントを編集 <span>' + escapeHtml(a.email) + '</span>' : 'アカウントを追加 <span>商談ボード・日報・車両検索で共通</span>';
+    f('acMsg').textContent = ''; f('acMsg').className = 'msg';
+    if(a) window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function showTemp(email, pw, isNew){
+    const el = document.getElementById('acTemp');
+    el.style.display = '';
+    el.innerHTML = (isNew ? '追加しました。' : 'パスワードを再発行しました。') + '<br>' + escapeHtml(email) + ' の仮パスワード：<code>' + escapeHtml(pw) + '</code>'
+      + '<button type="button" class="btn btn-ghost" id="acCopy" style="padding:4px 10px;font-size:13px;">コピー</button>'
+      + '<div class="cust" style="margin-top:6px;">この画面を閉じると二度と表示されません。本人に伝えてください。初回ログイン時に自分のパスワードへ変更してもらいます。</div>';
+    document.getElementById('acCopy').addEventListener('click', ()=>{
+      const t = email + '\n仮パスワード：' + pw + '\n' + location.href;
+      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(()=>showSyncToast('コピーしました')).catch(()=>{});
+    });
+  }
+
+  async function saveAccount(e){
+    e.preventDefault();
+    const msg = document.getElementById('acMsg');
+    const btn = document.getElementById('acSubmit');
+    const acc = {
+      isNew: !acEditing,
+      email: acEditing || document.getElementById('ac_email').value.trim(),
+      name: document.getElementById('ac_name').value.trim(),
+      store: document.getElementById('ac_store').value.trim(),
+      rep: document.getElementById('ac_rep').value,
+      role: document.getElementById('ac_role').value,
+      active: acEditing ? document.getElementById('ac_active').value === 'true' : true
+    };
+    btn.disabled = true; msg.className = 'msg'; msg.textContent = '保存中…';
+    try{
+      const r = await acPost({action:'saveAccount', account: acc});
+      msg.textContent = '';
+      if(r.temp_password) showTemp(acc.email, r.temp_password, true);
+      else { document.getElementById('acTemp').style.display = 'none'; showSyncToast('保存しました'); }
+      editAccount(null);
+      await loadAccounts();
+    }catch(err){
+      if(!err.auth){ msg.className = 'msg err'; msg.textContent = err.message; }
+    }finally{
+      btn.disabled = false;
+    }
+  }
+
+  async function onAccountListClick(e){
+    const b = e.target.closest('button'); if(!b) return;
+    const find = em => accounts.find(a=>a.email===em);
+    try{
+      if(b.dataset.acEdit){ editAccount(find(b.dataset.acEdit)); return; }
+      if(b.dataset.acReset){
+        const em = b.dataset.acReset;
+        if(!confirm(em + ' のパスワードを再発行しますか？\n今のパスワードは使えなくなり、ログイン中の端末もログアウトされます。')) return;
+        const r = await acPost({action:'resetPassword', email: em});
+        showTemp(em, r.temp_password, false);
+        window.scrollTo({top:0, behavior:'smooth'});
+        await loadAccounts();
+      }
+      if(b.dataset.acToggle){
+        const a = find(b.dataset.acToggle);
+        if(a.active && !confirm(a.name + ' さんのアカウントを停止しますか？\nログイン中の端末もすぐにログアウトされます。')) return;
+        await acPost({action:'saveAccount', account: Object.assign({}, a, {active: !a.active, isNew:false})});
+        showSyncToast(a.active ? '停止しました' : '再開しました');
+        await loadAccounts();
+      }
+    }catch(err){
+      if(!err.auth) alert(err.message);
+    }
+  }
+
+  ShimaAuth.init({
+    api: GAS_API_URL, system: 'shodan',
+    mount: document.getElementById('saMount'),
+    onReady: () => { applyUser(); init(); },
+    onRelogin: async () => { applyUser(); await loadAll(); renderAll(); renderSyncInfo(false); },
+    onUser: applyUser
+  });
 })();
 </script>
 </body>
