@@ -950,6 +950,7 @@ window.ShimaAuth = (function () {
 
   function token() { return state && state.token || ''; }
   function user() { return state && state.user || null; }
+  function setUser(u) { if (state) { state.user = u; save(state); renderUser(); } }
   function isAdmin() { return !!(user() && user().role === 'admin'); }
 
   async function post(body) {
@@ -1065,7 +1066,7 @@ window.ShimaAuth = (function () {
     }).catch(() => {});
   }
 
-  return { init, token, user, isAdmin, check, whenReady, logout, post, show };
+  return { init, token, user, setUser, isAdmin, check, whenReady, logout, post, show };
 })();
 </script>
 <!-- ===== 共通ログインここまで ===== -->
@@ -2667,7 +2668,6 @@ window.ShimaAuth = (function () {
     acEditing = a ? a.email : null;
     const f = id => document.getElementById(id);
     f('ac_email').value = a ? a.email : '';
-    f('ac_email').disabled = !!a;
     f('ac_name').value = a ? a.name : '';
     f('ac_store').value = a ? a.store : '';
     f('ac_rep').value = a && SALES_REPS.indexOf(a.rep) >= 0 ? a.rep : '';
@@ -2697,21 +2697,25 @@ window.ShimaAuth = (function () {
     e.preventDefault();
     const msg = document.getElementById('acMsg');
     const btn = document.getElementById('acSubmit');
+    const idInput = document.getElementById('ac_email').value.normalize('NFKC').trim().toLowerCase();
     const acc = {
       isNew: !acEditing,
-      email: acEditing || document.getElementById('ac_email').value.trim(),
+      email: acEditing || idInput,
+      new_id: idInput,
       name: document.getElementById('ac_name').value.trim(),
       store: document.getElementById('ac_store').value.trim(),
       rep: document.getElementById('ac_rep').value,
       role: document.getElementById('ac_role').value,
       active: acEditing ? document.getElementById('ac_active').value === 'true' : true
     };
+    if(acEditing && idInput !== acEditing && !confirm('IDを変更しますか？\n' + acEditing + ' → ' + idInput + '\n\n次のログインから新しいIDを使います（パスワードは今のまま）。本人に伝えてください。')) return;
     btn.disabled = true; msg.className = 'msg'; msg.textContent = '保存中…';
     try{
       const r = await acPost({action:'saveAccount', account: acc});
       msg.textContent = '';
       if(r.temp_password) showTemp(acc.email, r.temp_password, true);
-      else { document.getElementById('acTemp').style.display = 'none'; showSyncToast('保存しました'); }
+      else { document.getElementById('acTemp').style.display = 'none'; showSyncToast(r.renamed_from ? 'IDを ' + r.account.email + ' に変更しました' : '保存しました'); }
+      if(r.renamed_from && r.renamed_from === (ShimaAuth.user() || {}).email) ShimaAuth.setUser(r.account);
       editAccount(null);
       await loadAccounts();
     }catch(err){
