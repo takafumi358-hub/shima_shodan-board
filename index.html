@@ -867,7 +867,7 @@
     <div class="card">
       <h2 id="acFormTitle">アカウントを追加 <span>商談ボード・日報・車両検索で共通</span></h2>
       <form id="acForm" class="ac-form" autocomplete="off">
-        <div class="field"><label>メールアドレス</label><input type="email" id="ac_email" required></div>
+        <div class="field"><label>ID（名前_苗字のローマ字）</label><input type="text" id="ac_email" autocapitalize="none" spellcheck="false" placeholder="例：keita_kusaba" required></div>
         <div class="field"><label>名前</label><input type="text" id="ac_name" required placeholder="例：草場 太郎"></div>
         <div class="field"><label>所属店舗</label><input type="text" id="ac_store" list="acStoreList" placeholder="例：東京"><datalist id="acStoreList"></datalist></div>
         <div class="field"><label>営業担当名（商談ボード）</label><select id="ac_rep"></select></div>
@@ -914,8 +914,8 @@
     <h2 id="saTitle">ログイン</h2>
     <p class="sa-sub" id="saSub">商談ボード・日報・車両検索で共通のアカウントです</p>
     <div id="saLoginFields">
-      <label for="saEmail">メールアドレス</label>
-      <input type="email" id="saEmail" autocomplete="username" required>
+      <label for="saEmail">ID</label>
+      <input type="text" id="saEmail" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="例：keita_kusaba" required>
       <label for="saPw">パスワード</label>
       <input type="password" id="saPw" autocomplete="current-password" required>
     </div>
@@ -999,7 +999,7 @@ window.ShimaAuth = (function () {
     btn.disabled = true;
     try {
       if (mode === 'login') {
-        if (!$('saEmail').value.trim() || !$('saPw').value) { err.textContent = 'メールアドレスとパスワードを入力してください'; return; }
+        if (!$('saEmail').value.trim() || !$('saPw').value) { err.textContent = 'IDとパスワードを入力してください'; return; }
         const j = await post({ action: 'login', email: $('saEmail').value.trim(), password: $('saPw').value });
         if (!j.ok) { err.textContent = j.error || 'ログインできませんでした'; return; }
         state = { token: j.data.token, user: j.data.user, pw: $('saPw').value };
@@ -2684,11 +2684,11 @@ window.ShimaAuth = (function () {
   function showTemp(email, pw, isNew){
     const el = document.getElementById('acTemp');
     el.style.display = '';
-    el.innerHTML = (isNew ? '追加しました。' : 'パスワードを再発行しました。') + '<br>' + escapeHtml(email) + ' の仮パスワード：<code>' + escapeHtml(pw) + '</code>'
+    el.innerHTML = (isNew ? '追加しました。' : 'パスワードを再発行しました。') + '<br>' + 'ID：' + escapeHtml(email) + '　仮パスワード：<code>' + escapeHtml(pw) + '</code>'
       + '<button type="button" class="btn btn-ghost" id="acCopy" style="padding:4px 10px;font-size:13px;">コピー</button>'
       + '<div class="cust" style="margin-top:6px;">この画面を閉じると二度と表示されません。本人に伝えてください。初回ログイン時に自分のパスワードへ変更してもらいます。</div>';
     document.getElementById('acCopy').addEventListener('click', ()=>{
-      const t = email + '\n仮パスワード：' + pw + '\n' + location.href;
+      const t = 'ID：' + email + '\n仮パスワード：' + pw + '\n' + location.href;
       (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(()=>showSyncToast('コピーしました')).catch(()=>{});
     });
   }
