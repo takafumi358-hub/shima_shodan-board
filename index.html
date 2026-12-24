@@ -2137,7 +2137,7 @@ window.ShimaAuth = (function () {
       const label = d.elapsed >= 0 ? d.elapsed + '日経過' : Math.abs(d.elapsed) + '日後';
       return `
       <div class="dl-item" data-open="${d.id}" style="cursor:pointer;">
-        <span>${storeDot(d.store)}<span class="stockno">${escapeHtml(d.stock_no)}</span> ${escapeHtml(d.vehicle)} ${hotLabel(d.hot)}</span>
+        <span>${storeDot(d.store)}<span class="stockno">${escapeHtml(d.stock_no)}</span> ${repTag(d.rep)} ${escapeHtml(d.vehicle)} ${hotLabel(d.hot)}</span>
         <span class="dv ${cls}">${label}<span class="dv-date">${fmtDate(d.deal_date)}〜</span></span>
       </div>`;
     }).join('');
